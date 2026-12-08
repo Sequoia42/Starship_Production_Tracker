@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Starship Production Tracker",
-  "updated": "2026-11-27",
+  "updated": "2026-12-08",
   "source": "SpaceX Fandom wiki (community data)",
   "schema": 1
  },
@@ -129,8 +129,8 @@
     "Aft flap installed": "2026-09-27",
     "Massey Rollout": "2026-10-22",
     "First Cryo": "2026-10-23",
-    "Last Cryo": null,
-    "First static": null,
+    "Last Cryo": "2026-10-23",
+    "First static": "2026-12-04",
     "Last static": null,
     "Launch": null
    },
@@ -457,7 +457,7 @@
    "dates": {
     "Spotted": "2026-11-02",
     "Stacking Start": "2026-11-02",
-    "Stacking End": null,
+    "Stacking End": "2026-12-04",
     "Massey Rollout": null,
     "First Cryo": null,
     "Last Cryo": null,
@@ -474,6 +474,26 @@
   },
   {
    "name": "B26",
+   "dates": {
+    "Spotted": "2026-12-05",
+    "Stacking Start": "2026-12-05",
+    "Stacking End": null,
+    "Massey Rollout": null,
+    "First Cryo": null,
+    "Last Cryo": null,
+    "First static": null,
+    "Last static": null,
+    "Launch": null
+   },
+   "manual": {
+    "Stacking": null,
+    "Stacking End → First Cryo": null,
+    "First Cryo → First static": null,
+    "First static → Launch": null
+   }
+  },
+  {
+   "name": "B27",
    "dates": {
     "Spotted": null,
     "Stacking Start": null,
