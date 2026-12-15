@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Starship Production Tracker",
-  "updated": "2026-12-08",
+  "updated": "2026-12-15",
   "source": "SpaceX Fandom wiki (community data)",
   "schema": 1
  },
@@ -169,8 +169,8 @@
     "Stacking Start": "2026-09-22",
     "Stacking End": "2026-11-10",
     "Aft flap installed": "2026-11-21",
-    "Massey Rollout": null,
-    "First Cryo": null,
+    "Massey Rollout": "2026-12-13",
+    "First Cryo": "2026-12-14",
     "Last Cryo": null,
     "First static": null,
     "Last static": null,
@@ -188,8 +188,8 @@
    "dates": {
     "Spotted": "2025-08-25",
     "Stacking Start": "2026-10-21",
-    "Stacking End": null,
-    "Aft flap installed": null,
+    "Stacking End": "2026-12-08",
+    "Aft flap installed": "2026-12-13",
     "Massey Rollout": null,
     "First Cryo": null,
     "Last Cryo": null,
@@ -420,8 +420,8 @@
     "Stacking End": "2026-09-25",
     "Massey Rollout": "2026-10-13",
     "First Cryo": "2026-10-15",
-    "Last Cryo": null,
-    "First static": null,
+    "Last Cryo": "2026-10-27",
+    "First static": "2026-12-11",
     "Last static": null,
     "Launch": null
    },
