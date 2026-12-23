@@ -150,6 +150,7 @@ input.mi{width:78px;text-align:right}
 .menu .mh{padding:10px 14px 6px;font:500 12px var(--fh);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .menu button i{display:inline-block;width:10px;height:10px;margin-right:10px}
 .menu{max-height:70vh;overflow:auto}
+.vnav{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}.vnav .btn{text-decoration:none;min-height:34px;padding:6px 14px}
 .hxw.sel .hx svg{filter:drop-shadow(0 0 8px rgba(127,178,255,.8))}.hx{cursor:pointer}
 .cased{margin-top:12px;border-color:#2f5a8a}.cased h3 i{display:inline-block;width:12px;height:12px;margin-right:10px}
 .ce-b{border-top:1px solid var(--line);padding:12px 0 4px}.ce-b h4{margin:0 0 10px;font:500 13px var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:center}
@@ -381,6 +382,11 @@ const Engine = (() => {
       V.forEach(v => {
         const cs = v.phases;
         cs.forEach(c => { c.start = c.obs; c.src = c.obs != null ? "obs" : null; c.ready = c.t === "launch" ? c.obs : null; c.est = null; });
+        // a milestone cannot come after a later date that is already fixed (observed sub-step, or planned date):
+        // cap[i] = earliest fixed date after the end of case i
+        const fixedOf = c => { const ds = []; const st = PT[c.t].steps, k = c.t === "stacking" ? 1 : PT[c.t].key; st.forEach((x, j) => { if (j > k && c.d[x]) ds.push(toDay(c.d[x])); }); return ds; };
+        const allOf = c => [...Object.values(c.d).filter(Boolean).map(toDay), ...(c.plan ? [toDay(c.plan)] : [])];
+        const cap = cs.map((c, i) => Math.min(Infinity, ...fixedOf(c), ...cs.slice(i + 1).flatMap(allOf)));
         const st = cs.find(p => p.t === "stacking");
         v.cycles.forEach(cy => {
           const cr = cycleRef(v, cy);
@@ -398,7 +404,7 @@ const Engine = (() => {
               const de = toDay(A.d.end);
               if (de != null) { A.end = de; A.endSrc = "obs"; }
               else if (isNum(A.manualDur)) { A.end = Math.max(ref, A.start + A.manualDur); A.endSrc = "manual"; }
-              else { A.end = Math.max(ref, Math.round(A.start + (ph.est.est ?? 0))); A.endSrc = "est"; }
+              else { A.end = Math.max(ref, Math.round(A.start + (ph.est.est ?? 0))); A.endSrc = "est"; if (A.end > cap[ph.A.i]) A.end = Math.max(A.start, cap[ph.A.i]); }
               ph.end = A.end; ph.src = A.endSrc; ph.manual = isNum(A.manualDur) ? A.manualDur : null; ph.dur = ph.end - ph.start; ph.transfers = [];
               return;
             }
@@ -432,7 +438,8 @@ const Engine = (() => {
                 auto = Math.max(a + E, s.d + (se.def || se.src === "mirror" ? 0 : se.est ?? 0));
               });
             }
-            const own = Math.max(ref, Math.round(auto)), src = planD != null || ph.manual != null ? "manual" : "est";
+            let own = Math.max(ref, Math.round(auto)); const src = planD != null || ph.manual != null ? "manual" : "est";
+            if (src === "est" && own > cap[ph.B.i]) own = Math.max(a, cap[ph.B.i]);
             B.start = own; B.src = src; ph.end = own; ph.src = src; ph.dur = own - a - trTime;
             if (planD != null) { ph.planned = true; ph.manual = ph.dur; }
             if (B.t === "launch") {
@@ -492,7 +499,7 @@ const Engine = (() => {
     const upcoming = [];
     V.forEach(v => v.phases.forEach(p => {
       if (p.obs != null || ["spotted", "death", "catch"].includes(p.t)) return;
-      const d = p.t === "launch" ? p.ready : p.start; if (d == null) return;
+      const d = p.t === "launch" ? p.ready : p.start; if (d == null || d < ref) return; // a past date not observed yet is not upcoming
       upcoming.push({ kind: v.kind, unit: v.id, phase: p.t === "launch" ? "ready" : p.t, date: d, src: p.src, site: p.t === "transfer" ? p.to : p.site, label: p.label });
     }));
     V.forEach(v => { const st = v.phases.find(p => p.t === "stacking"); if (st && st.obs != null && !st.d.end && st.end != null) upcoming.push({ kind: v.kind, unit: v.id, phase: "stackEnd", date: st.end, src: st.endSrc, site: st.site }); });
@@ -612,7 +619,7 @@ const FR = {
   "If no download started, copy this text into a file named data.json.": "Si aucun téléchargement n'a démarré, copiez ce texte dans un fichier nommé data.json.", "Editor copy reset.": "Copie de travail réinitialisée.",
   "Name": "Nom", "Built in Florida": "Construit en Floride",
   "Reset zoom": "Réinitialiser le zoom", "Cursor with coordinates": "Curseur avec coordonnées", "What already happened": "Ce qui s'est passé", "What will happen": "Ce qui est prévu",
-  "Planned": "Prévu", "planned date": "date prévue", "Planned end": "Fin prévue", "Planned start": "Début prévu", "End": "Fin", "end": "fin",
+  "Planned": "Prévu", "planned date": "date prévue", "Planned end": "Fin prévue", "Planned start": "Début prévu", "End": "Fin", "end": "fin", "Previous vehicle": "Véhicule précédent", "These two launches have different observed dates ({a} and {b}).": "Ces deux lancements ont des dates observées différentes ({a} et {b}).", "Next vehicle": "Véhicule suivant",
   "ce.planT": "Le début prévu fixe la date de départ du transfert (rollout vers le port) ; sa durée suit l'estimation ou la durée saisie. Le temps du transfert est retiré de la phase qu'il interrompt.", "Cryo prep": "Prépa cryo", "Static fire prep": "Prépa mise à feu", "Launch prep": "Prépa lancement", "Static fire prep (no cryo)": "Prépa mise à feu (sans cryo)", "Planned date": "Date prévue", "Planned end of stacking": "Fin du stacking prévue", "Transfer duration (d)": "Durée du transfert (j)",
   "ce.obsE": "Mode éditeur : une date saisie ici est une date observée ; elle fait passer la case dans le passé. Pour une date future, utilisez « Date prévue ».",
   "ce.obsU2": "Une date saisie ici est une observation : la case passe dans le passé. Elle reste dans vos modifications personnelles ; si la référence de ce véhicule est mise à jour, c'est la référence qui s'applique. Pour une date future, utilisez « Date prévue ».",
@@ -773,7 +780,13 @@ function setPartner(lab, plab) {
     const a = findLabel(get, lab); if (!a) return false;
     if (a.partner) { const o = findLabel(get, a.partner); if (o) o.partner = null; }
     a.partner = plab || null;
-    if (plab) { const b = findLabel(get, plab); if (b.partner) { const o = findLabel(get, b.partner); if (o) o.partner = null; } b.partner = lab; }
+    if (plab) { const b = findLabel(get, plab); if (b.partner) { const o = findLabel(get, b.partner); if (o) o.partner = null; } b.partner = lab;
+      // one flight, one date: refuse two different observed dates, otherwise share the known one
+      const da = a.d?.date, db = b.d?.date;
+      if (da && db && da !== db) { toast(t("These two launches have different observed dates ({a} and {b}).", { a: fmt(toDay(da)), b: fmt(toDay(db)) })); return false; }
+      if (da || db) { a.d ||= {}; b.d ||= {}; a.d.date = b.d.date = da || db; }
+      if (!(da || db) && (a.plan || b.plan) && a.plan !== b.plan) { const pl = [a.plan, b.plan].filter(Boolean).sort().pop(); a.plan = b.plan = pl; }
+    }
   });
 }
 
@@ -1086,8 +1099,8 @@ function statusTxt(v) {
   return v.flownCount ? `${tm("Launched")} ×${v.flownCount}` : cur ? pname(cur.t) : "";
 }
 function miniLife(v) {
-  return `<span class="mini">${v.phases.filter(p => p.t !== "spotted").map(p => {
-    const c = PHC[p.t], o = p.obs != null || p.any, tt = esc(`${p.label || pname(p.t)} · ${fmt(p.start)}`);
+  return `<span class="mini">${v.phases.map(p => {
+    const c = PHC[p.t], o = caseSpan(v, p)[3] === "obs", tt = esc(`${p.label || pname(p.t)} · ${fmt(p.start)}`);
     const shape = isRound(p.t) ? `<circle cx="60" cy="52" r="44" fill="${o ? c : "#000"}" stroke="${p.t === "death" ? "#e9ecef" : c}" stroke-width="14"/>` : `<polygon points="${HEXM}" fill="${o ? c : "#000"}" stroke="${c}" stroke-width="14"/>`;
     return `<svg viewBox="-8 -8 136 120" class="${isRound(p.t) ? "ev" : ""}" aria-hidden="true"><title>${tt}</title>${shape}</svg>`; }).join("")}</span>`;
 }
@@ -1284,7 +1297,9 @@ function vVehicle() {
       ${(() => { const [a, as, e, es] = caseSpan(v, p); return `<td>${isRound(p.t) ? "" : dSpan(a, as)}</td><td>${dSpan(e, es)}${p.t === "launch" && p.ready != null && p.ready !== p.start ? `<div class="note">${t("Ready")} ${fmt(p.ready)}</div>` : ""}</td>`; })()}
       <td>${p.i > 0 && !["spotted", "stacking"].includes(p.t) ? estCell(p) + (p.ph?.key === "se>cryo" ? `<div class="note">${t("from stacking end")}</div>` : "") : ""}</td><td>${p.t === "launch" ? (p.partner ? esc(p.partner) : `<span class="dim">${t("— free —")}</span>`) : ""}</td></tr>`;
   }).join("");
-  $("#v-vehicle").innerHTML = `<p style="margin:0 0 10px"><a href="#vehicles" class="note">${t("← All vehicles")}</a></p>
+  const order = R.vehicles, k = order.indexOf(v), prev = order[k - 1], next = order[k + 1];
+  $("#v-vehicle").innerHTML = `<div class="vnav"><a href="#vehicles" class="note">${t("← All vehicles")}</a><span class="row" style="gap:8px">
+    ${prev ? `<a class="btn ghost" href="#v/${esc(prev.id)}" aria-label="${esc(t("Previous vehicle"))}">‹ ${esc(prev.id)}</a>` : ""}${next ? `<a class="btn ghost" href="#v/${esc(next.id)}" aria-label="${esc(t("Next vehicle"))}">${esc(next.id)} ›</a>` : ""}</span></div>
   <div class="card-h" style="margin-bottom:6px"><div><h2>${esc(v.id)} <span class="note" style="font-size:16px;letter-spacing:.1em">${t(v.kind === "ship" ? "Ship" : "Booster")}</span></h2>
     <p>${t("Status")} : <b>${esc(statusTxt(v))}</b> · ${t("Current site")} : <b>${esc(siteN(v.site) || "—")}</b> · ${t("Built at")} : ${EDITOR ? `<select data-birth="1" aria-label="${esc(t("Built at"))}">${["Starbase", "Florida"].map(s => `<option value="${s}" ${v.birthSite === s ? "selected" : ""}>${siteN(s)}</option>`).join("")}</select>` : `<b>${esc(siteN(v.birthSite || "Starbase"))}</b>`}</p></div>
     ${EDITOR ? `<button class="tbtn" data-act="delv" data-id="${esc(v.id)}">${t("Delete this vehicle")}</button>` : ""}</div>
@@ -1439,8 +1454,13 @@ document.addEventListener("change", e => {
   if (ds.cancel) return;
   if (el.type === "date") el.classList.toggle("empty", !el.value);
   const v = curV();
-  if (ds.sd && v) { const [i, s] = ds.sd.split("|"); edit([v.id], g => { const p = g(v.id).phases[+i]; p.d ||= {}; if (el.value) p.d[s] = el.value; else delete p.d[s]; }); }
-  else if (ds.plan && v) { edit([v.id], g => { const p = g(v.id).phases[+ds.plan]; if (el.value) { p.plan = el.value; delete p.manual; } else delete p.plan; }); }
+  if (ds.sd && v) { const [i, s] = ds.sd.split("|"), pr = s === "date" && v.phases[+i]?.t === "launch" ? v.phases[+i].partner : null;
+    // a flight has one date: the launch date is shared with the partner
+    edit(pr ? [v.id, pr.replace(/-\d+$/, "")] : [v.id], g => { const ps = [g(v.id).phases[+i], pr && findLabel(g, pr)].filter(Boolean);
+      ps.forEach(p => { p.d ||= {}; if (el.value) p.d[s] = el.value; else delete p.d[s]; }); }); }
+  else if (ds.plan && v) { const pr = v.phases[+ds.plan]?.t === "launch" ? v.phases[+ds.plan].partner : null;
+    edit(pr ? [v.id, pr.replace(/-\d+$/, "")] : [v.id], g => { const ps = [g(v.id).phases[+ds.plan], pr && findLabel(g, pr)].filter(Boolean);
+      ps.forEach(p => { if (el.value) { p.plan = el.value; delete p.manual; } else delete p.plan; }); }); }
   else if (ds.planstack && v) { const st = v.phases.find(p => p.t === "stacking"); edit([v.id], g => { const p = g(v.id).phases.find(q => q.t === "stacking"); if (el.value) p.manualDur = Math.max(1, toDay(el.value) - st.start); else delete p.manualDur; }); }
   else if (ds.man && v) { const val = el.value === "" ? null : Math.max(0, Math.round(+el.value)); edit([v.id], g => { const p = g(v.id).phases[+ds.man]; if (val == null) delete p.manual; else p.manual = val; }); }
   else if (ds.sdur && v) { const val = el.value === "" ? null : Math.max(1, Math.round(+el.value)); edit([v.id], g => { const p = g(v.id).phases.find(q => q.t === "stacking"); if (val == null) delete p.manualDur; else p.manualDur = val; }); }
