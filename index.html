@@ -475,26 +475,31 @@ const Engine = (() => {
       v.next = v.phases.find(p => p.i > v.lastObs && p.start != null && p.t !== "catch") || null;
       v.flownCount = v.phases.filter(p => p.t === "launch" && p.obs != null).length;
     });
-    // ---- flights
+    // ---- flights: a flight = a booster launch paired with a ship launch (or an observed launch)
+    // dated only when both vehicles have a "launch ready" date; undated flights have no number and come last
     const seen = new Set(), flights = [];
     V.forEach(v => v.phases.forEach(p => {
       if (p.t !== "launch" || seen.has(p.label)) return;
       seen.add(p.label);
       const q = p.partner ? launchByLabel[p.partner] : null;
       if (q) seen.add(q.p.label);
-      const b = v.kind === "booster" ? { v, p } : q && q.v.kind === "booster" ? q : null, s = v.kind === "ship" ? { v, p } : q && q.v.kind === "ship" ? q : null;
       const flown = p.obs != null && (!q || q.p.obs != null);
-      const date = flown ? p.obs : p.start ?? q?.p.start ?? null;
+      if (!q && !flown) return; // an unpaired launch is not a flight yet
+      const b = v.kind === "booster" ? { v, p } : q && q.v.kind === "booster" ? q : null, s = v.kind === "ship" ? { v, p } : q && q.v.kind === "ship" ? q : null;
+      const both = b && s && b.p.ready != null && s.p.ready != null;
+      const date = flown ? p.obs : both ? Math.max(b.p.start ?? b.p.ready, s.p.start ?? s.p.ready) : null;
       let waiting = null, margin = null;
-      if (!flown && b && s && b.p.ready != null && s.p.ready != null) { waiting = b.p.ready > s.p.ready ? "Booster" : s.p.ready > b.p.ready ? "Ship" : "Both"; margin = Math.abs(b.p.ready - s.p.ready); }
+      if (!flown && both) { waiting = b.p.ready > s.p.ready ? "Booster" : s.p.ready > b.p.ready ? "Ship" : "Both"; margin = Math.abs(b.p.ready - s.p.ready); }
+      const known = [b?.p.ready, s?.p.ready].filter(x => x != null);
       flights.push({ booster: b?.p.label ?? null, ship: s?.p.label ?? null, bId: b?.v.id ?? null, sId: s?.v.id ?? null, date, flown,
-        src: flown ? "obs" : (b && s ? (b.p.ready >= s.p.ready ? b.p.src : s.p.src) : p.src),
-        status: flown ? "Flown" : date == null ? "No forecast yet" : b && s ? "Forecast" : "Unpaired", waiting, margin,
+        src: flown ? "obs" : both ? (b.p.ready >= s.p.ready ? b.p.src : s.p.src) : null,
+        status: flown ? "Flown" : date == null ? "No forecast yet" : "Forecast", waiting, margin, sortKey: known.length ? Math.max(...known) : null,
         boosterReady: b?.p.ready ?? null, shipReady: s?.p.ready ?? null, site: p.site });
     }));
-    const rank = f => (f.flown ? 0 : f.date != null ? 1 : 2);
-    flights.sort((x, y) => rank(x) - rank(y) || (x.date ?? 1e9) - (y.date ?? 1e9) || (x.booster || x.ship).localeCompare(y.booster || y.ship));
-    flights.forEach((f, i) => { f.n = S.firstFlight + i; [f.booster, f.ship].forEach(l => { if (l && launchByLabel[l]) launchByLabel[l].p.flight = f.n; }); });
+    const rank = f => (f.flown ? 0 : f.date != null ? 1 : f.sortKey != null ? 2 : 3);
+    flights.sort((x, y) => rank(x) - rank(y) || ((x.date ?? x.sortKey ?? 1e9) - (y.date ?? y.sortKey ?? 1e9)) || (x.booster || x.ship).localeCompare(y.booster || y.ship));
+    let num = S.firstFlight;
+    flights.forEach(f => { f.n = f.date != null ? num++ : null; if (f.n != null) [f.booster, f.ship].forEach(l => { if (l && launchByLabel[l]) launchByLabel[l].p.flight = f.n; }); });
     // ---- upcoming
     const upcoming = [];
     V.forEach(v => v.phases.forEach(p => {
@@ -543,7 +548,7 @@ const FR = {
   "Fan-made project, not affiliated with SpaceX. Dates from the SpaceX Fandom wiki (community data, CC BY-SA). Forecasts are statistical estimates, not announcements.": "Projet de fan, non affilié à SpaceX. Dates issues du wiki SpaceX Fandom (données communautaires, CC BY-SA). Les prévisions sont des estimations statistiques, pas des annonces.",
   "Dates of {d}.": "Dates du {d}.",
   "Next flight · forecast": "Prochain vol · prévision", "days": "jours", "No forecast available": "Aucune prévision disponible",
-  "Around {d}.": "Vers le {d}.", "Waiting on the {w}": "En attente du {w}", "({m} days behind its partner)": "({m} jours après son partenaire)",
+  "Around {d}.": "Vers le {d}.", "Waiting on the {w}": "En attente du {w}", "Waiting on both": "En attente des deux", "({m} days behind its partner)": "({m} jours après son partenaire)",
   "Last flight": "Dernier vol", "Boosters in production": "Boosters en production", "Ships in production": "Ships en production", "Median gap between launches": "Écart médian entre lancements",
   "Production timeline": "Calendrier de production", "Boosters above the line, ships below. Each bar is a vehicle's lifeline: phases, launches (◆) and catches (●).": "Boosters au-dessus de la ligne, ships en dessous. Chaque barre est la ligne de vie d'un véhicule : phases, lancements (◆) et rattrapages (●).",
   "Flights": "Vols", "Launch = the later of its ship and booster being ready.": "Lancement = le plus tardif entre le booster et le ship prêts.",
@@ -1035,8 +1040,8 @@ function flightsTable(full) {
     const c = f.flown ? "" : SRC[f.src] || "", lk = (l, id) => (l ? { h: `<a href="#v/${esc(id)}">${esc(l)}</a>` } : { v: "—", c: "dim" });
     const when = { v: f.date != null ? fmt(f.date) : t(f.status), c };
     const wait = f.flown ? t("flown") : f.waiting ? `${t(f.waiting.toLowerCase())}${full ? "" : ` +${f.margin} ${DU()}`}` : f.status === "Unpaired" ? t("unpaired") : "";
-    return full ? [{ v: f.n, c: "flt" }, lk(f.booster, f.bId), lk(f.ship, f.sId), { v: fmt(f.boosterReady), c }, { v: fmt(f.shipReady), c }, when, siteN(f.site), wait, { v: f.margin ?? "", n: 1 }]
-                : [{ v: f.n, c: "flt" }, lk(f.booster, f.bId), lk(f.ship, f.sId), when, wait];
+    return full ? [{ v: f.n ?? "—", c: f.n ? "flt" : "dim" }, lk(f.booster, f.bId), lk(f.ship, f.sId), { v: fmt(f.boosterReady), c }, { v: fmt(f.shipReady), c }, when, siteN(f.site), wait, { v: f.margin ?? "", n: 1 }]
+                : [{ v: f.n ?? "—", c: f.n ? "flt" : "dim" }, lk(f.booster, f.bId), lk(f.ship, f.sId), when, wait];
   }));
 }
 function vHome() {
@@ -1053,7 +1058,7 @@ function vHome() {
     <div class="kicker">${t("Next flight · forecast")}</div>
     ${f ? `<div class="count">T–${f.date - R.ref}<small>${t("days")}</small></div>
     <div class="hero-sub">${esc(tn(f.n))} · ${esc(f.booster)} + ${esc(f.ship)}</div>
-    <div class="hero-meta">${t("Around {d}.", { d: `<b class="${SRC[f.src]}">${fmt(f.date)}</b>` })} ${siteN(f.site)} · ${t("Waiting on the {w}", { w: esc(t((f.waiting || "").toLowerCase())) })}${f.margin ? " " + t("({m} days behind its partner)", { m: f.margin }) : ""}.</div>` : `<div class="hero-sub">${t("No forecast available")}</div>`}
+    <div class="hero-meta">${t("Around {d}.", { d: `<b class="${SRC[f.src]}">${fmt(f.date)}</b>` })} ${siteN(f.site)} · ${f.waiting === "Both" ? t("Waiting on both") : t("Waiting on the {w}", { w: esc(t((f.waiting || "").toLowerCase())) })}${f.margin ? " " + t("({m} days behind its partner)", { m: f.margin }) : ""}.</div>` : `<div class="hero-sub">${t("No forecast available")}</div>`}
   </div><div>${fig("fTimeline", 190, drawTimeline)}</div></div>
   <div class="grid g4 tiles" style="padding:28px 0">
     <div class="t"><div class="v">${last ? esc(tn(last.n)) : "—"}</div><div class="k">${t("Last flight")}${last ? ", " + fmt(last.date) : ""}</div></div>
@@ -1099,8 +1104,8 @@ function statusTxt(v) {
   return v.flownCount ? `${tm("Launched")} ×${v.flownCount}` : cur ? pname(cur.t) : "";
 }
 function miniLife(v) {
-  return `<span class="mini">${v.phases.map(p => {
-    const c = PHC[p.t], o = caseSpan(v, p)[3] === "obs", tt = esc(`${p.label || pname(p.t)} · ${fmt(p.start)}`);
+  return `<span class="mini">${v.phases.filter(p => p.t !== "spotted" || p.obs != null).map(p => {
+    const c = PHC[p.t], o = p.t === "spotted" ? v.started : caseSpan(v, p)[3] === "obs", tt = esc(`${p.label || pname(p.t)} · ${fmt(p.start)}`);
     const shape = isRound(p.t) ? `<circle cx="60" cy="52" r="44" fill="${o ? c : "#000"}" stroke="${p.t === "death" ? "#e9ecef" : c}" stroke-width="14"/>` : `<polygon points="${HEXM}" fill="${o ? c : "#000"}" stroke="${c}" stroke-width="14"/>`;
     return `<svg viewBox="-8 -8 136 120" class="${isRound(p.t) ? "ev" : ""}" aria-hidden="true"><title>${tt}</title>${shape}</svg>`; }).join("")}</span>`;
 }
