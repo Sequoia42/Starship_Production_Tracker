@@ -104,14 +104,14 @@ textarea{width:100%;height:50vh;background:var(--panel2);color:var(--ink);border
 /* lifelines */
 .life{display:flex;align-items:flex-start;overflow-x:auto;padding:6px 2px 10px;gap:0;user-select:none}
 .hxw{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:12px}
-.hxw.drag{z-index:5;opacity:.85}.hxw.ins::before,.life.insend .hadd::before{content:"";position:absolute;left:-9px;top:12px;height:104px;width:3px;background:var(--man)}
+.hxw.drag{z-index:5;opacity:.85}.hxw.ins::before,.life.insend .hadd::before{content:"";position:absolute;left:-9px;top:12px;height:128px;width:3px;background:var(--man)}
 .life.insend .hadd{position:relative}
-.hx{position:relative;width:134px;height:116px;cursor:default}.hx svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.hc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;line-height:1.25;gap:1px}
+.hx{position:relative;width:148px;height:128px;cursor:default}.hx svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;line-height:1.25;gap:1px}
 .hx.f{cursor:grab;touch-action:none}.hx.f:active{cursor:grabbing}
 .hx:focus-visible{outline:none}.hx:focus-visible polygon,.hx:hover polygon{stroke-width:3.5}
-.hn{font:500 12px var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}.hn .hl{display:block;font-weight:600;letter-spacing:.06em}
-.hs{font-size:11px;color:var(--mute)}.hd{font-size:12px}
+.hn{font:500 11px var(--fh);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}.hn .hl{display:block;font-weight:600;letter-spacing:.06em}
+.hs{font-size:11px;color:var(--mute)}.hd{font-size:11.5px;line-height:1.25}
 .hsub{font-size:12px;color:var(--mute);max-width:150px;text-align:center}
 .hdel{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:22px;height:18px;line-height:16px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer;font-size:17px;z-index:2}
 .hdel:hover,.hdel:focus-visible{color:#ff8a80;outline:none}
@@ -119,20 +119,21 @@ textarea{width:100%;height:50vh;background:var(--panel2);color:var(--ink);border
 .cna{flex:none;width:20px;height:20px;margin-top:54px;border:1px solid var(--line2);border-radius:50%;background:var(--bg);color:var(--mute);font-size:14px;line-height:16px;padding:0;cursor:pointer;opacity:.55}
 .life:hover .cna{opacity:1}.cna:hover,.cna:focus-visible{color:var(--ink);border-color:var(--ink);outline:none;opacity:1}
 @media(hover:none){.cna{opacity:1}}
-.hadd{flex:none;width:44px;height:44px;margin-top:48px;border:1px dashed var(--line2);background:none;color:var(--mute);font-size:22px;cursor:pointer}
+.hadd{flex:none;width:44px;height:44px;margin-top:54px;border:1px dashed var(--line2);background:none;color:var(--mute);font-size:22px;cursor:pointer}
 .hadd:hover,.hadd:focus-visible{color:var(--ink);border-color:var(--ink);outline:none}
 .fig>svg.ov{pointer-events:none}.fig{touch-action:pan-y}
 .ztools{position:absolute;right:0;top:-38px;display:flex;gap:6px;z-index:3;opacity:.55;transition:opacity .15s}.fig:hover .ztools,.fig.loupe .ztools,.fig.zoomed .ztools{opacity:1}
 @media(hover:none){.ztools{opacity:1}}
 .zr,.lp{font:500 11px var(--fh);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:var(--bg);border:1px solid var(--line2);padding:4px 8px;cursor:pointer;min-height:28px;display:inline-flex;align-items:center}
 .zr{display:none}.fig.zoomed .zr{display:inline-flex}.zr:hover,.lp:hover{color:var(--ink);border-color:var(--ink)}
+.fig.cross .chb{color:var(--bg);background:var(--man);border-color:var(--man)}.chb{font:500 11px var(--fh);color:var(--mute);background:var(--bg);border:1px solid var(--line2);padding:4px 8px;cursor:pointer;min-height:28px;display:inline-flex;align-items:center}.chb:hover{color:var(--ink);border-color:var(--ink)}
 .fig.loupe .lp{color:var(--bg);background:var(--man);border-color:var(--man)}.fig.loupe{cursor:crosshair;touch-action:none}
 .sw{position:relative;display:inline-block;width:42px;height:22px;cursor:pointer}.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 .sw i{position:absolute;inset:0;pointer-events:none;border:1px solid var(--line2);border-radius:11px;background:var(--panel2);transition:background .15s}
 .sw i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:transform .15s}
 .sw input:checked+i{background:#1d3350;border-color:var(--man)}.sw input:checked+i::after{transform:translateX(20px)}.sw input:focus-visible+i{outline:2px solid var(--man)}
 input.md{width:150px}input.md.man{color:var(--man);font-weight:500}input.md.est{color:var(--est);font-style:italic}
-.mini{display:inline-flex;gap:3px;vertical-align:middle}
+.mini{display:inline-flex;gap:3px;vertical-align:middle;align-items:center}.mini svg{width:15px;height:13px;flex:none}.mini svg.ev{width:12px;height:12px}
 .mini i{--c:#888;width:16px;height:11px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:color-mix(in srgb,var(--c) 30%,transparent);box-shadow:inset 0 0 0 2px var(--c)}
 .mini i.o{background:var(--c)}
 table.vt tbody tr{cursor:pointer}table.vt tbody tr:hover td{background:var(--panel2)}table.vt td:nth-child(4){text-align:left}
@@ -149,8 +150,14 @@ input.mi{width:78px;text-align:right}
 .menu .mh{padding:10px 14px 6px;font:500 12px var(--fh);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .menu button i{display:inline-block;width:10px;height:10px;margin-right:10px}
 .menu{max-height:70vh;overflow:auto}
-.slot{flex:none;width:16px;height:2px;background:var(--line2);margin-top:69px;position:relative;transition:width .12s}
-.life.dropping .slot.ok{width:34px;height:116px;margin-top:12px;background:none;border:2px dashed #2f5a8a;border-radius:4px;cursor:copy}
+.hxw.sel .hx svg{filter:drop-shadow(0 0 8px rgba(127,178,255,.8))}.hx{cursor:pointer}
+.cased{margin-top:12px;border-color:#2f5a8a}.cased h3 i{display:inline-block;width:12px;height:12px;margin-right:10px}
+.ce-b{border-top:1px solid var(--line);padding:12px 0 4px}.ce-b h4{margin:0 0 10px;font:500 13px var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:center}
+.tag{font:600 11px var(--fh);letter-spacing:.12em;padding:2px 8px;border:1px solid}.tag.o{color:var(--ink);border-color:var(--ink)}.tag.p{color:var(--man);border-color:var(--man)}
+.ce-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}.ce-row .st{margin:0}.ce-row input[type=date]{width:160px}.ce-row input.man{color:var(--man);font-weight:500}
+tr[data-open]{cursor:pointer}tr[data-open]:hover td,tr.sel td{background:var(--panel2)}
+.slot{flex:none;width:16px;height:2px;background:var(--line2);margin-top:75px;position:relative;transition:width .12s}
+.life.dropping .slot.ok{width:34px;height:128px;margin-top:12px;background:none;border:2px dashed #2f5a8a;border-radius:4px;cursor:copy}
 .life.dropping .slot.ok.hot{border-color:var(--man);background:rgba(127,178,255,.15)}
 .life.dropping .slot:not(.ok){opacity:.35}
 .hadd.on{color:var(--bg);background:var(--ink);border-style:solid}
@@ -169,7 +176,7 @@ select.ssel{min-height:30px;font-size:13px;padding:3px 6px}
 <header><div class="bar">
 <a class="brand" href="#home">Starship <b>Production Tracker</b></a>
 <nav id="nav">
-<a href="#home" data-i18n="Home">Home</a><a href="#vehicles" data-i18n="Vehicle lifelines">Vehicle lifelines</a><span class="sep"></span><a href="#boosters" data-i18n="Boosters production">Boosters production</a><a href="#ships" data-i18n="Ships production">Ships production</a><a href="#boosters-reuse" data-i18n="Boosters reuse">Boosters reuse</a><a href="#ships-reuse" data-i18n="Ships reuse">Ships reuse</a>
+<a href="#home" data-i18n="Home">Home</a><a href="#vehicles" data-i18n="Milestones">Milestones</a><span class="sep"></span><a href="#boosters" data-i18n="Boosters production">Boosters production</a><a href="#ships" data-i18n="Ships production">Ships production</a><a href="#boosters-reuse" data-i18n="Boosters reuse">Boosters reuse</a><a href="#ships-reuse" data-i18n="Ships reuse">Ships reuse</a>
 <span class="sep"></span><a href="#setup" data-i18n="Settings">Settings</a>
 </nav></div></header>
 <a class="banner" id="banner" href="#setup"><span><b data-i18n="Sandbox mode.">Sandbox mode.</b> <span data-i18n="You have personal modifications, kept in this browser only. Click here to download or discard them.">You have personal modifications, kept in this browser only. Click here to download or discard them.</span></span><span class="cap" style="flex:none" data-i18n="Settings →">Settings →</span></a>
@@ -406,16 +413,18 @@ const Engine = (() => {
               const c = cs[i];
               if (c.t === "transfer") {
                 const pre = estimate(v.kind, "pre", null, v.x, a), te = estimate(v.kind, "transfer", null, v.x, a);
-                const ts = c.obs ?? Math.max(ref, Math.round(resume + Math.max(0, Math.min(pre.est, E - spent - 1))));
+                const ts = c.obs ?? (c.plan ? Math.max(ref, toDay(c.plan)) : Math.max(ref, Math.round(resume + Math.max(0, Math.min(pre.est, E - spent - 1)))));
                 spent += Math.max(0, ts - resume);
                 const tEnd = c.arr ?? Math.max(ref, Math.round(ts + (isNum(c.manual) ? c.manual : te.est)));
-                c.start = ts; c.src = c.obs != null ? "obs" : isNum(c.manual) ? "manual" : (B.obs == null && ph.manual != null ? "manual" : "est"); c.end = tEnd; c.est = te; c.base = ts;
+                c.start = ts; c.src = c.obs != null ? "obs" : c.plan || isNum(c.manual) ? "manual" : "est"; c.end = tEnd; c.est = te; c.base = ts;
                 trTime += tEnd - ts; resume = tEnd; ph.transfers.push({ a: ts, e: tEnd, src: c.arr != null ? "obs" : "est" });
               }
             });
             if (B.obs != null) { ph.end = B.obs; ph.src = "obs"; ph.dur = ph.end - a - trTime; return; }
+            const planD = toDay(B.plan);
             let auto;
-            if (ph.manual != null) auto = resume + Math.max(0, ph.manual - spent);
+            if (planD != null) auto = planD;
+            else if (ph.manual != null) auto = resume + Math.max(0, ph.manual - spent);
             else {
               auto = resume + Math.max(1, E - spent);
               if (!ph.transfers.length) innerSteps(v, ph).forEach(s => {
@@ -423,17 +432,19 @@ const Engine = (() => {
                 auto = Math.max(a + E, s.d + (se.def || se.src === "mirror" ? 0 : se.est ?? 0));
               });
             }
-            const own = Math.max(ref, Math.round(auto)), src = ph.manual != null ? "manual" : "est";
+            const own = Math.max(ref, Math.round(auto)), src = planD != null || ph.manual != null ? "manual" : "est";
             B.start = own; B.src = src; ph.end = own; ph.src = src; ph.dur = own - a - trTime;
+            if (planD != null) { ph.planned = true; ph.manual = ph.dur; }
             if (B.t === "launch") {
               B.ready = own;
               if (B.partner && partnerReady[B.partner] != null && partnerReady[B.partner].d > own) { B.start = partnerReady[B.partner].d; B.src = partnerReady[B.partner].src; B.waitPartner = B.start - own; } else B.waitPartner = 0;
             }
           });
           // catch: same day as its launch
-          if (cy.launch != null) { const k = cs[cy.launch + 1]; if (k?.t === "catch" && k.obs == null) { k.start = cs[cy.launch].start; k.src = cs[cy.launch].src; } }
+          if (cy.launch != null) { const k = cs[cy.launch + 1]; if (k?.t === "catch" && k.obs == null) { if (k.plan) { k.start = Math.max(ref, toDay(k.plan)); k.src = "manual"; } else { k.start = cs[cy.launch].start; k.src = cs[cy.launch].src; } } }
         });
         if (st && st.start != null && st.end == null) st.end = toDay(st.d.end);
+        cs.forEach(c => { if (c.t === "death" && c.obs == null && c.plan) { c.start = Math.max(ref, toDay(c.plan)); c.src = "manual"; } });
       });
       const next = {};
       V.forEach(v => v.phases.forEach(p => { if (p.t === "launch" && p.ready != null && p.obs == null) next[p.label] = { d: p.ready, src: p.src }; }));
@@ -484,6 +495,7 @@ const Engine = (() => {
       const d = p.t === "launch" ? p.ready : p.start; if (d == null) return;
       upcoming.push({ kind: v.kind, unit: v.id, phase: p.t === "launch" ? "ready" : p.t, date: d, src: p.src, site: p.t === "transfer" ? p.to : p.site, label: p.label });
     }));
+    V.forEach(v => { const st = v.phases.find(p => p.t === "stacking"); if (st && st.obs != null && !st.d.end && st.end != null) upcoming.push({ kind: v.kind, unit: v.id, phase: "stackEnd", date: st.end, src: st.endSrc, site: st.site }); });
     flights.forEach(f => { if (!f.flown && f.date != null && f.status === "Forecast") upcoming.push({ kind: "flight", unit: f.n, phase: "launch", date: f.date, src: f.src, flight: f }); });
     const ko = { booster: 0, ship: 1, flight: 2 };
     upcoming.sort((a, b) => a.date - b.date || ko[a.kind] - ko[b.kind]);
@@ -505,8 +517,8 @@ const tm = s => (LANG !== "fr" || s == null ? s : String(s).split(" → ").map(x
 const tn = n => `${t("Flight")} ${n}`;
 const DU = () => (LANG === "fr" ? "j" : "d");
 // phase types and sub-steps
-const PNAME = { spotted: ["Spotted", "Repéré"], stacking: ["Stacking", "Stacking"], cryo: ["Cryo test", "Test cryo"], transfer: ["Transfer", "Transfert"],
-  static: ["Static fire", "Mise à feu"], launch: ["Launch", "Lancement"], catch: ["Catch", "Rattrapage"], death: ["Death", "Mort"], ready: ["Launch ready", "Prêt au lancement"], planned: ["Planned", "Prévu"] };
+const PNAME = { spotted: ["Spotted", "Repéré"], stacking: ["Stacking", "Stacking"], cryo: ["Cryo prep", "Prépa cryo"], transfer: ["Transfer", "Transfert"],
+  static: ["Static fire prep", "Prépa mise à feu"], launch: ["Launch prep", "Prépa lancement"], catch: ["Catch", "Rattrapage"], death: ["Death", "Mort"], ready: ["Launch ready", "Prêt au lancement"], planned: ["Planned", "Prévu"] };
 const pn = k => (PNAME[k] ? PNAME[k][LANG === "fr" ? 1 : 0] : k);
 const SNAME = { "stacking.start": ["Start", "Début"], "stacking.end": ["End", "Fin"], "stacking.aftflap": ["Aft flap installed", "Ailerons arrière installés"],
   "cryo.rollout": ["Rollout", "Rollout"], "cryo.first": ["First test", "Premier test"], "cryo.last": ["Last test", "Dernier test"],
@@ -541,7 +553,7 @@ const FR = {
   "home.n1": "Seuls les véhicules dont le stacking a commencé ont une prévision : l'attente entre « repéré » et « début du stacking » est trop irrégulière pour être estimée.",
   "home.r1": "Couleurs des dates et des durées : <span class=\"obs\">observé</span>, <span class=\"man\">manuel</span>, <span class=\"est\">estimé</span>. Dans les graphiques, les marques pleines sont observées et les barres hachurées sont des prévisions.",
   "home.r2": "<b>Clic droit sur un graphique</b> (ou son bouton) pour voir les chiffres qui sont derrière. L'onglet <b>Véhicules</b> montre la ligne de vie de chaque véhicule.",
-  "home.r3": "Vous pouvez modifier le futur : ajouter un transfert, une réutilisation, choisir le partenaire d'un lancement ou fixer une durée manuelle. Toutes les prévisions se mettent à jour en direct. Vos modifications restent dans votre navigateur ; les Réglages permettent de les télécharger, de les recharger ou de les annuler.",
+  "home.r3": "Vous pouvez saisir ce qui s'est passé (dates observées, rattrapages) et prévoir la suite : ajouter un transfert ou une réutilisation, fixer une date prévue, choisir un partenaire de lancement. Toutes les prévisions se mettent à jour en direct. Vos modifications restent dans votre navigateur ; les Réglages permettent de les télécharger, de les recharger ou de les annuler.",
   "Reference dates of {d}. Reference date for forecasts: {r}.": "Dates de référence du {d}. Date de référence des prévisions : {r}.",
   "Today": "Aujourd'hui", "Forecast (hatched)": "Prévision (hachuré)", "Data table": "Tableau de données",
   "Booster": "Booster", "Ship": "Ship", "Booster ready": "Booster prêt", "Ship ready": "Ship prêt", "Margin": "Écart",
@@ -566,8 +578,8 @@ const FR = {
   "Every booster and ship with its lifeline. Click a vehicle to open its page.": "Chaque booster et chaque ship avec sa ligne de vie. Cliquez sur un véhicule pour ouvrir sa page.",
   "Status": "État", "Lifeline": "Ligne de vie", "Next": "Suivant", "Current site": "Site actuel", "Built at": "Construit à", "in transit": "en transit",
   "← All vehicles": "← Tous les véhicules", "Unknown vehicle.": "Véhicule inconnu.", "Add booster": "Ajouter un booster", "Add ship": "Ajouter un ship", "Delete this vehicle": "Supprimer ce véhicule", "Confirm?": "Confirmer ?",
-  "life.help": "Glissez une case future pour la déplacer, × pour la supprimer, + pour ajouter une case. Seul le futur se modifie.",
-  "life.helpE": "Mode éditeur : toutes les cases se modifient. Glissez une case pour la déplacer, × pour la supprimer, + pour ajouter une case.",
+  "life.help": "Cliquez sur une case pour saisir ce qui s'est passé ou prévoir la suite. Glissez une case pour la déplacer, × pour la supprimer, + pour ajouter une case.",
+  "life.helpE": "Mode éditeur : toutes les cases se modifient. Cliquez sur une case pour saisir ses dates, glissez-la pour la déplacer, × pour la supprimer, + pour ajouter une case.",
   "Add after": "Ajouter après", "Add a phase": "Ajouter une case", "Nothing can be added here.": "Rien ne peut être ajouté ici.",
   "Phase": "Phase", "Start": "Début", "Estimate": "Estimation", "Manual (d)": "Manuel (j)", "Partner": "Partenaire", "— free —": "— libre —", "Data used": "Données utilisées",
   "Stacking duration": "Durée du stacking", "from stacking end": "depuis la fin du stacking", "default": "par défaut", "{n} pts": "{n} pts",
@@ -586,8 +598,8 @@ const FR = {
   "Replace my modifications?": "Remplacer mes modifications ?", "This is not a modifications file.": "Ce n'est pas un fichier de modifications.", "Loaded {f}.": "{f} chargé.",
   "my-modifications.json": "mes-modifications.json", "{f} downloaded. If nothing happened, use Copy as text.": "{f} téléchargé. Si rien ne s'est passé, utilisez « Copier en texte ».",
   "My modifications (JSON)": "Mes modifications (JSON)", "Copy this text into a file named {f}.": "Copiez ce texte dans un fichier nommé {f}.",
-  "set.l1": "<b>Télécharger mes modifications</b> enregistre uniquement ce que vous avez changé dans le futur (cases ajoutées ou déplacées, partenaires, durées manuelles, réglages) dans un petit fichier.",
-  "set.l2": "<b>Charger mes modifications</b> réapplique un tel fichier, par exemple sur un autre appareil. Si la référence a avancé depuis pour un véhicule, c'est la référence qui s'applique pour ce véhicule.",
+  "set.l1": "<b>Télécharger mes modifications</b> enregistre dans un petit fichier ce que vous avez changé : dates observées, cases ajoutées ou déplacées, dates prévues, partenaires, durées manuelles, réglages.",
+  "set.l2": "<b>Charger mes modifications</b> réapplique un tel fichier, par exemple sur un autre appareil. Si la référence d'un véhicule a été mise à jour depuis, c'est la référence qui s'applique pour ce véhicule.",
   "set.l3": "<b>Annuler mes modifications</b> revient à la seule référence.",
   "Model": "Modèle", "Reference date (empty = today)": "Date de référence (vide = aujourd'hui)", "Points used for each estimate (N)": "Points utilisés pour chaque estimation (N)", "Minimum ratio per unit (0.5 to 1)": "Ratio minimal par engin (0.5 à 1)",
   "Transitions": "Transitions", "tr.note": "Pour chaque transition et chaque site : les données utilisées pour l'estimer, et la durée par défaut quand il n'y a encore aucune donnée.",
@@ -599,9 +611,15 @@ const FR = {
   "This file is not valid JSON.": "Ce fichier n'est pas un JSON valide.", "data.json downloaded. If nothing happened, use Copy as text.": "data.json téléchargé. Si rien ne s'est passé, utilisez « Copier en texte ».",
   "If no download started, copy this text into a file named data.json.": "Si aucun téléchargement n'a démarré, copiez ce texte dans un fichier nommé data.json.", "Editor copy reset.": "Copie de travail réinitialisée.",
   "Name": "Nom", "Built in Florida": "Construit en Floride",
-  "Reset zoom": "Réinitialiser le zoom", "Death": "Mort", "transfer excluded": "transfert exclu", "Reuse": "Réutilisation", "Production": "Production", "Sites": "Sites",
+  "Reset zoom": "Réinitialiser le zoom", "Cursor with coordinates": "Curseur avec coordonnées", "What already happened": "Ce qui s'est passé", "What will happen": "Ce qui est prévu",
+  "Planned": "Prévu", "planned date": "date prévue", "Planned end": "Fin prévue", "Planned start": "Début prévu", "End": "Fin", "end": "fin",
+  "ce.planT": "Le début prévu fixe la date de départ du transfert (rollout vers le port) ; sa durée suit l'estimation ou la durée saisie. Le temps du transfert est retiré de la phase qu'il interrompt.", "Cryo prep": "Prépa cryo", "Static fire prep": "Prépa mise à feu", "Launch prep": "Prépa lancement", "Static fire prep (no cryo)": "Prépa mise à feu (sans cryo)", "Planned date": "Date prévue", "Planned end of stacking": "Fin du stacking prévue", "Transfer duration (d)": "Durée du transfert (j)",
+  "ce.obsE": "Mode éditeur : une date saisie ici est une date observée ; elle fait passer la case dans le passé. Pour une date future, utilisez « Date prévue ».",
+  "ce.obsU2": "Une date saisie ici est une observation : la case passe dans le passé. Elle reste dans vos modifications personnelles ; si la référence de ce véhicule est mise à jour, c'est la référence qui s'applique. Pour une date future, utilisez « Date prévue ».",
+  "ce.plan": "La fin prévue remplace la prévision pour cette case ; les cases suivantes se recalent. Laissez vide pour garder l'estimation.",
+  "ce.planL": "Date prévue du lancement : elle remplace la date où le véhicule est prêt. Le vol part au plus tard des deux partenaires.", "Death": "Mort", "transfer excluded": "transfert exclu", "Reuse": "Réutilisation", "Production": "Production", "Sites": "Sites",
   "Fused sites": "Sites fusionnés", "Separate sites": "Sites séparés", "Production model": "Modèle de production", "Sum of the two phases": "Somme des deux phases", "{s} data": "Données {s}", "Fused sites (no {s} data)": "Sites fusionnés (pas de données {s})",
-  "Boosters production": "Production boosters", "Ships production": "Production ships", "Boosters reuse": "Réutilisation boosters", "Ships reuse": "Réutilisation ships", "Vehicle lifelines": "Lignes de vie",
+  "Boosters production": "Boosters (production)", "Ships production": "Ships (production)", "Boosters reuse": "Boosters (réutilisation)", "Ships reuse": "Ships (réutilisation)", "Milestones": "Étapes", "Observed and planned milestones": "Étapes observées et prévues",
   "Turnaround per flight": "Remise en vol", "From catch to relaunch, by phase. Grey: transfer.": "Du rattrapage au relancement, par phase. En gris : transfert.",
   "How long each macro phase took, or is expected to take. Grey: transfer.": "Durée de chaque grande phase, observée ou prévue. En gris : transfert.",
   "Days since the previous reuse reached the same milestone, by catch date.": "Jours depuis que la réutilisation précédente a atteint la même étape, par date de rattrapage.",
@@ -616,7 +634,7 @@ const FR = {
   "err.after-launch": "après un lancement, seulement un rattrapage ou une mort", "Zoom": "Zoom", "Zoom: draw a box around the area": "Zoom : encadrez la zone à agrandir", "Gulf of Mexico": "Golfe du Mexique", "Days": "Jours", "Dates": "Dates", "{k}: manual estimates": "{k} : estimations manuelles", "Total (d)": "Total (j)",
   "Boosters above the line, ships below. Stacking start to first launch.": "Boosters au-dessus de la ligne, ships en dessous. Du début du stacking au premier lancement.",
   "man.noteD": "Choisissez une date pour fixer la fin d'une phase : elle devient une durée manuelle. × revient à l'estimation. Les dates en blanc sont observées.",
-  "zoom.help": "Graphiques : la loupe en haut à droite permet d'encadrer la zone à agrandir ; Ctrl + molette zoome autour du curseur ; double-clic pour revenir.",
+  "zoom.help": "Graphiques : en haut à droite, le viseur affiche un curseur avec les coordonnées et la loupe permet d'encadrer la zone à agrandir ; Ctrl + molette zoome autour du curseur ; double-clic pour revenir.",
 };
 const EN = {
   "home.what": "A community tracker of the Starship production line. Each booster and ship has a lifeline: stacking, cryo tests, static fires, transfers between Starbase and Florida, launches, catches and reuse. Observed dates come from the SpaceX Fandom wiki; the tracker turns them into a forecast for every vehicle in production, then pairs boosters and ships into flights.",
@@ -627,21 +645,26 @@ const EN = {
   "home.n1": "Only vehicles whose stacking has started get a forecast: the wait between \"spotted\" and \"stacking start\" is too irregular to estimate.",
   "home.r1": "Colours of dates and durations: <span class=\"obs\">observed</span>, <span class=\"man\">manual</span>, <span class=\"est\">estimated</span>. In charts, solid marks are observed and hatched bars are forecasts.",
   "home.r2": "<b>Right-click any chart</b> (or use its button) to see the numbers behind it. The <b>Vehicles</b> tab shows each vehicle's lifeline.",
-  "home.r3": "You can change the future: add a transfer or a reuse, choose a launch partner or set a manual duration. Every forecast updates live. Your modifications stay in your browser; Settings lets you download them, load them again or discard them.",
+  "home.r3": "You can enter what happened (observed dates, catches) and plan what comes next: add a transfer or a reuse, set a planned date, choose a launch partner. Every forecast updates live. Your modifications stay in your browser; Settings lets you download them, load them again or discard them.",
   "learn.note": "Estimate: geometric mean of the last N observed durations before the unit, extrapolated with the ratio used. Ratio observed: observed duration divided by the previous observed one, to check the model afterwards. Ratio used: fitted ratio per unit, kept between the minimum ratio and 1.",
   "man.note": "Click a value to type a manual duration; × (or an empty value) goes back to the estimate. White values are observed.",
   "man.noteD": "Pick a date to set the end of a phase: it becomes a manual duration. × goes back to the estimate. White dates are observed.",
-  "zoom.help": "Charts: use the magnifier at the top right to draw a box around the area to enlarge; Ctrl + wheel zooms around the cursor; double-click to reset.",
-  "life.help": "Drag a future case to move it, × to delete it, + to add a case. Only the future can be changed.",
+  "zoom.help": "Charts: at the top right, the crosshair button shows a cursor with coordinates and the magnifier lets you draw a box around the area to enlarge; Ctrl + wheel zooms around the cursor; double-click to reset.",
+  "life.help": "Click a case to enter what happened or plan what will happen. Drag a case to move it, × to delete it, + to add a case.",
+  "ce.obsE": "Editor mode: a date typed here is an observed date; it moves the case into the past. For a future date, use Planned date.",
+  "ce.obsU2": "A date typed here is an observation: the case moves into the past. It stays in your personal modifications; if this vehicle's reference is updated, the reference applies. For a future date, use Planned date.",
+  "ce.plan": "The planned end replaces the forecast for this case; the following cases follow. Leave it empty to keep the estimate.",
+  "ce.planT": "The planned start sets the transfer departure (port rollout); its duration follows the estimate or the duration typed. Transfer time is excluded from the phase it interrupts.",
+  "ce.planL": "Planned launch date: it replaces the date the vehicle is ready. The flight leaves at the later of the two partners.",
   "ana.prod": "First flight of each vehicle. A transfer interrupts the phase in progress: its time is excluded from the phase duration. Right-click a chart for its numbers.",
   "ana.reuse": "Each flight after a catch, in catch-date order. Until reuse data exists, each phase uses the matching production model.",
   "ana.none": "No reuse yet. To plan one, add a catch, then a static fire and a launch, in a vehicle's lifeline.",
   "lc.prod": "Production order. S = Starbase, F = Florida (site where the phase ends). Click an estimate (hollow circle) to set it; drag the triangle to change it, double-click to remove it.",
   "lc.reuse": "Catch-date order. S = Starbase, F = Florida (site where the phase ends). Click an estimate (hollow circle) to set it; drag the triangle to change it, double-click to remove it.",
   "pal.help": "Drag a case onto the lifeline: only allowed places light up. On mobile, tap a case, then a place.", "err.after-launch": "after a launch, only a catch or a death",
-  "life.helpE": "Editor mode: every case can be changed. Drag a case to move it, × to delete it, + to add a case.",
-  "set.l1": "<b>Download my modifications</b> saves only what you changed in the future (added or moved cases, partners, manual durations, settings) as a small file.",
-  "set.l2": "<b>Load my modifications</b> applies such a file again, for example on another device. If the reference has moved on for a vehicle since, the reference applies for that vehicle.",
+  "life.helpE": "Editor mode: every case can be changed. Click a case to enter its dates, drag it to move it, × to delete it, + to add a case.",
+  "set.l1": "<b>Download my modifications</b> saves what you changed as a small file: observed dates, added or moved cases, planned dates, partners, manual durations, settings.",
+  "set.l2": "<b>Load my modifications</b> applies such a file again, for example on another device. If a vehicle's reference has been updated since, the reference applies for that vehicle.",
   "set.l3": "<b>Discard my modifications</b> goes back to the reference only.",
   "tr.note": "For each transition and each site: the data used to estimate it, and the default duration while there is no data yet.",
   "ed.note": "For the maintainer: editor mode changes the reference data directly (observed dates, vehicles, the past included), in this browser. Then download data.json and publish it on GitHub in place of the old one.",
@@ -668,7 +691,7 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { ret
 const clone = o => JSON.parse(JSON.stringify(o));
 const todayISO = () => new Date().toISOString().slice(0, 10);
 
-// ---------- data: reference (data.json), editor copy, personal modifications (future only)
+// ---------- data: reference (data.json), editor copy, personal modifications
 function fromSchema1(src) {
   const M = { "Spotted": ["spotted", "date"], "Stacking Start": ["stacking", "start"], "Stacking End": ["stacking", "end"], "Aft flap installed": ["stacking", "aftflap"],
     "Massey Rollout": ["cryo", "rollout"], "First Cryo": ["cryo", "first"], "Last Cryo": ["cryo", "last"], "First static": ["static", "first"], "Last static": ["static", "last"], "Launch": ["launch", "date"] };
@@ -686,15 +709,16 @@ const normRef = d => (isV2(d) ? d : d && Array.isArray(d.ships) ? fromSchema1(d)
 const upd = d => String(d?.meta?.updated || "");
 const updF = d => (upd(d) ? fmt(toDay(upd(d).slice(0, 10))) : "—");
 let REF = normRef(JSON.parse($("#official").textContent)), REFSRC = "built-in";
-const MKEY = "spt-mods-v2", EKEY = "spt-editor", EREFKEY = "spt-editor-ref";
-const emptyMods = () => ({ type: "starship-tracker-modifications", schema: 2, vehicles: {}, settings: {}, transitions: {} });
-function normMods(m) { const e = emptyMods(); if (!m || typeof m !== "object" || m.schema !== 2) return e; for (const k of ["vehicles", "settings", "transitions"]) if (m[k] && typeof m[k] === "object" && !Array.isArray(m[k])) e[k] = m[k]; return e; }
+const MKEY = "spt-mods-v3", EKEY = "spt-editor-v3", EREFKEY = "spt-editor-ref-v3";
+const emptyMods = () => ({ type: "starship-tracker-modifications", schema: 3, vehicles: {}, settings: {}, transitions: {} });
+function normMods(m) { const e = emptyMods(); if (!m || typeof m !== "object" || m.schema !== 3) return e; for (const k of ["vehicles", "settings", "transitions"]) if (m[k] && typeof m[k] === "object" && !Array.isArray(m[k])) e[k] = m[k]; return e; }
 let MODS = (() => { try { return normMods(JSON.parse(store.get(MKEY) || "null")); } catch (e) { return emptyMods(); } })();
-try { ["spt-draft-v1", "spt-official-v1", "spt-official-name"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+try { ["spt-draft-v1", "spt-official-v1", "spt-official-name", "spt-mods-v1", "spt-mods-v2", "spt-editor", "spt-editor-ref"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
 let EDITOR = store.get(EKEY) === "1";
 let EREF = (() => { try { return normRef(JSON.parse(store.get(EREFKEY) || "null")); } catch (e) { return null; } })();
 const lastObsOf = v => v.phases.reduce((m, p, i) => (Engine.observedAny(p) ? i : m), -1);
-const sig = (v, n) => JSON.stringify(v.phases.slice(0, n + 1).map(p => [p.t, p.d || {}]));
+// fingerprint of a reference vehicle: personal changes apply only while the reference vehicle is unchanged
+const sig = v => { const s = JSON.stringify([v.birthSite || "Starbase", v.phases]); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36) + "." + s.length; };
 function symPartners(d) { // keep launch pairings symmetric
   const L = {}; d.vehicles.forEach(v => { let n = 0; v.phases.forEach(p => { if (p.t === "launch") L[`${v.id}-${++n}`] = p; }); });
   Object.entries(L).forEach(([lab, p]) => { if (!p.partner) return; const q = L[p.partner]; if (!q) { p.partner = null; return; } if (!q.partner) q.partner = lab; else if (q.partner !== lab) p.partner = null; });
@@ -703,9 +727,8 @@ function merge(ref, mods) {
   const d = clone(ref); d.settings = Object.assign({}, d.settings, mods.settings); d.transitions = Object.assign({}, d.transitions, mods.transitions);
   for (const [id, m] of Object.entries(mods.vehicles || {})) {
     const v = d.vehicles.find(x => x.id === id); if (!v) continue;
-    const lo = lastObsOf(v); if (m.base !== lo || m.sig !== sig(v, lo)) { v.stale = true; continue; }
-    v.phases = [...v.phases.slice(0, lo + 1), ...clone(m.future || [])]; v.mine = true;
-    if (m.stackDur !== undefined) { const st = v.phases.find(p => p.t === "stacking"); if (st) st.manualDur = m.stackDur; }
+    if (m.ref !== sig(v) || !Array.isArray(m.phases)) { v.stale = true; continue; }
+    v.phases = clone(m.phases); v.mine = true;
   }
   symPartners(d);
   return d;
@@ -727,17 +750,15 @@ function edit(ids, fn) {
   const r = fn(get); if (r === false) return false;
   for (const [id, v] of Object.entries(work)) {
     const e = Engine.check(v.phases); if (e) { toast(t("This change is not allowed: {e}", { e: t("err." + e) })); return false; }
-    const rv = EDITOR ? v : REF.vehicles.find(x => x.id === id), lo = lastObsOf(rv);
-    if (!EDITOR && sig(v, lo) !== sig(rv, lo)) { toast(t("This change is not allowed: {e}", { e: t("err.past") })); return false; }
+    const lo = lastObsOf(v);
     const nxt = v.phases.findIndex((p, i) => i > lo && p.t === "launch");
     if (nxt >= 0 && nxt < v.phases.length - 1) { toast(t("This change is not allowed: {e}", { e: t("err.after-next") })); return false; }
   }
   for (const [id, v] of Object.entries(work)) {
     if (EDITOR) { const i = EREF.vehicles.findIndex(x => x.id === id); delete v.mine; delete v.stale; EREF.vehicles[i] = v; continue; }
-    const rv = REF.vehicles.find(x => x.id === id), lo = lastObsOf(rv), st = v.phases.find(p => p.t === "stacking"), rst = rv.phases.find(p => p.t === "stacking");
-    const fut = v.phases.slice(lo + 1), m = { base: lo, sig: sig(rv, lo), future: fut };
-    if ((st?.manualDur ?? null) !== (rst?.manualDur ?? null)) m.stackDur = st?.manualDur ?? null;
-    if (JSON.stringify(fut) === JSON.stringify(rv.phases.slice(lo + 1)) && m.stackDur === undefined) delete MODS.vehicles[id]; else MODS.vehicles[id] = m;
+    const rv = REF.vehicles.find(x => x.id === id); delete v.mine; delete v.stale;
+    if (!rv) continue;
+    if (JSON.stringify(v.phases) === JSON.stringify(rv.phases)) delete MODS.vehicles[id]; else MODS.vehicles[id] = { ref: sig(rv), phases: v.phases };
   }
   save(); return true;
 }
@@ -757,10 +778,15 @@ function setPartner(lab, plab) {
 }
 
 // ---------- analysis rows: production = first flight of each vehicle; reuse = each flight after a catch
-const KEYN = { stack: "Stacking", "se>cryo": "Stacking End → First Cryo", "cryo>sf": "First Cryo → First static", "sf>launch": "First static → Launch",
-  "r:catch>cryo": "Catch → First Cryo", "r:cryo>sf": "First Cryo → First static", "r:sf>launch": "First static → Launch", "r:catch>sf": "Catch → First static",
+const KEYN = { stack: "Stacking", "se>cryo": "Cryo prep", "cryo>sf": "Static fire prep", "sf>launch": "Launch prep",
+  "r:catch>cryo": "Cryo prep", "r:cryo>sf": "Static fire prep", "r:sf>launch": "Launch prep", "r:catch>sf": "Static fire prep (no cryo)",
   transfer: "Transfer (port → barge arrival)", pre: "Before a transfer (phase start → port)", "arr>cryo": "Barge arrival → cryo test" };
-const kn = k => (["transfer", "pre", "arr>cryo"].includes(k) ? t(KEYN[k]) : tm(KEYN[k] || k));
+const KEYD = { stack: "Stacking Start → Stacking End", "se>cryo": "Stacking End → First Cryo", "cryo>sf": "First Cryo → First static", "sf>launch": "First static → Launch",
+  "r:catch>cryo": "Catch → First Cryo", "r:cryo>sf": "First Cryo → First static", "r:sf>launch": "First static → Launch", "r:catch>sf": "Catch → First static" };
+const kn = k => t(KEYN[k] || k);
+const kd = k => (KEYD[k] ? tm(KEYD[k]) : "");
+// milestone reached at the end of a case
+const mname = ty => ({ stacking: tm("Stacking End"), cryo: tm("First Cryo"), static: tm("First static"), launch: tm("Launch"), transfer: pn("transfer"), catch: pn("catch"), death: t("Death") })[ty] || pn(ty);
 const KEYH = k => (k === "stack" ? "stacking" : /cryo$/.test(k) ? "cryo" : /sf$/.test(k) ? "static" : /launch$/.test(k) ? "launch" : "transfer");
 const KEYC = k => PHC[KEYH(k)];
 function anaRows(kind, reuse) {
@@ -795,7 +821,15 @@ function setManual(kind, reuse, i, key, v) {
   edit([r.v.id], g => {
     const x = g(r.v.id);
     if (key === "stack") { const st = x.phases[ph.A.i]; if (v == null) delete st.manualDur; else st.manualDur = Math.max(1, Math.round(v)); return; }
-    const c = x.phases[ph.B.i]; if (v == null) delete c.manual; else c.manual = Math.max(0, Math.round(v));
+    const c = x.phases[ph.B.i]; delete c.plan; if (v == null) delete c.manual; else c.manual = Math.max(0, Math.round(v));
+  });
+}
+function setPlan(kind, reuse, i, key, iso) { // a planned date for the end of a phase
+  const r = anaRows(kind, reuse)[i]; if (!r) return; const ph = r.ph[key]; if (!ph) return;
+  edit([r.v.id], g => {
+    const x = g(r.v.id);
+    if (key === "stack") { const st = x.phases[ph.A.i]; if (!iso) delete st.manualDur; else st.manualDur = Math.max(1, toDay(iso) - ph.start); return; }
+    const c = x.phases[ph.B.i]; delete c.manual; if (!iso) delete c.plan; else c.plan = iso;
   });
 }
 const mkey = (kind, reuse, i, key) => `${kind}|${reuse ? 1 : 0}|${i}|${key}`;
@@ -836,7 +870,7 @@ addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
 
 // ---------- figures (drawn at real size)
 const FIGS = new Map(); let figObs = null;
-function fig(id, h, drawFn, table) { FIGS.set(id, { drawFn, table }); return `<div class="fig${ZOOM[id] ? " zoomed" : ""}" id="${id}" style="height:${h}px"><svg class="main"></svg><svg class="ov"></svg><div class="ztools"><button class="zr" data-act="zreset" data-id="${id}">${t("Reset zoom")}</button><button class="lp" data-act="loupe" data-id="${id}" title="${esc(t("Zoom: draw a box around the area"))}" aria-label="${esc(t("Zoom"))}"><svg viewBox="0 0 20 20" width="16" height="16"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="12.6" y1="12.6" x2="17.5" y2="17.5" stroke="currentColor" stroke-width="2"/><line x1="6" y1="8.5" x2="11" y2="8.5" stroke="currentColor" stroke-width="1.4"/><line x1="8.5" y1="6" x2="8.5" y2="11" stroke="currentColor" stroke-width="1.4"/></svg></button></div></div>`; }
+function fig(id, h, drawFn, table) { FIGS.set(id, { drawFn, table }); return `<div class="fig${ZOOM[id] ? " zoomed" : ""}${CROSS.has(id) ? " cross" : ""}" id="${id}" style="height:${h}px"><svg class="main"></svg><svg class="ov"></svg><div class="ztools"><button class="chb" data-act="cross" data-id="${id}" title="${esc(t("Cursor with coordinates"))}" aria-label="${esc(t("Cursor with coordinates"))}"><svg viewBox="0 0 20 20" width="16" height="16"><line x1="10" y1="1" x2="10" y2="7" stroke="currentColor" stroke-width="1.6"/><line x1="10" y1="13" x2="10" y2="19" stroke="currentColor" stroke-width="1.6"/><line x1="1" y1="10" x2="7" y2="10" stroke="currentColor" stroke-width="1.6"/><line x1="13" y1="10" x2="19" y2="10" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/></svg></button><button class="zr" data-act="zreset" data-id="${id}">${t("Reset zoom")}</button><button class="lp" data-act="loupe" data-id="${id}" title="${esc(t("Zoom: draw a box around the area"))}" aria-label="${esc(t("Zoom"))}"><svg viewBox="0 0 20 20" width="16" height="16"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="12.6" y1="12.6" x2="17.5" y2="17.5" stroke="currentColor" stroke-width="2"/><line x1="6" y1="8.5" x2="11" y2="8.5" stroke="currentColor" stroke-width="1.4"/><line x1="8.5" y1="6" x2="8.5" y2="11" stroke="currentColor" stroke-width="1.4"/></svg></button></div></div>`; }
 function mountFigs() { if (figObs) figObs.disconnect(); figObs = new ResizeObserver(es => es.forEach(e => drawFig(e.target))); document.querySelectorAll("section.view.on .fig").forEach(el => figObs.observe(el)); }
 function drawFig(el) { const f = FIGS.get(el.id); if (!f) return; const W = el.clientWidth, H = el.clientHeight; if (!W) return; el.classList.toggle("zoomed", !!ZOOM[el.id]); el.querySelector("svg.main").innerHTML = f.drawFn(W, H, el.id); }
 const card = (id, title, sub, body, legend = "", btn = t("Data table"), extra = "") =>
@@ -853,7 +887,7 @@ function yAxis(x0, x1, y, max, lo = 0) { const st = niceStep(max - lo); let s = 
 const srcTxt = s => (s === "obs" ? t("observed") : s ? t("{s} forecast", { s: SRCL[s] }) : "");
 
 // ---------- zoom (drag across a chart, Ctrl + wheel, double-click to reset) and crosshair
-const ZOOM = {}, SC = {};
+const ZOOM = {}, SC = {}, CROSS = new Set();
 function zdom(id, lo, hi) { const z = ZOOM[id]?.x; return z ? [lo + z[0] * (hi - lo), lo + z[1] * (hi - lo)] : [lo, hi]; }
 function zdomY(id, lo, hi) { const z = ZOOM[id]?.y; return z ? [lo + z[0] * (hi - lo), lo + z[1] * (hi - lo)] : [lo, hi]; }
 const clip = (id, l, t, r, b) => `<clipPath id="${id}c"><rect x="${l - 8}" y="${t - 2}" width="${r - l + 16}" height="${b - t + 4}"/></clipPath>`;
@@ -975,7 +1009,7 @@ function tbl(head, rows) {
 
 // ---------- home
 const nextFlight = () => R.flights.filter(f => f.status === "Forecast").sort((a, b) => a.date - b.date)[0];
-const upName = u => (u.kind === "flight" ? tm("Launch") : u.phase === "transfer" ? `${pn("transfer")} → ${siteN(u.site)}` : pn(u.phase));
+const upName = u => (u.kind === "flight" ? tm("Launch") : u.phase === "stackEnd" ? tm("Stacking End") : u.phase === "transfer" ? `${pn("transfer")} → ${siteN(u.site)}` : mname(u.phase));
 function upTable(list, full) {
   return tbl([t("In (d)"), t("Date"), t("Vehicle"), t("Milestone"), ...(full ? [t("Site"), t("Source")] : [])], list.map(u => {
     const fl = u.kind === "flight";
@@ -1044,11 +1078,18 @@ function drawTimeline(W, H, id) {
 }
 
 // ---------- vehicles
-const statusTxt = v => (v.dead ? pn("death") : v.status === "launch" ? `${pn("launch")} ×${v.flownCount}` : v.status === "transfer" && v.site == null ? t("in transit") : pn(v.status));
+function statusTxt(v) {
+  if (v.dead) return t("Death");
+  if (!v.started) return pn(v.phases.some(p => p.t === "spotted" && p.obs != null) ? "spotted" : "planned");
+  const cur = v.phases.find(p => !isRound(p.t) && caseSpan(v, p)[3] !== "obs");
+  if (cur && caseSpan(v, cur)[1] === "obs") return cur.t === "transfer" ? t("in transit") : pname(cur.t);
+  return v.flownCount ? `${tm("Launched")} ×${v.flownCount}` : cur ? pname(cur.t) : "";
+}
 function miniLife(v) {
   return `<span class="mini">${v.phases.filter(p => p.t !== "spotted").map(p => {
     const c = PHC[p.t], o = p.obs != null || p.any, tt = esc(`${p.label || pname(p.t)} · ${fmt(p.start)}`);
-    return isEvent(p.t) ? `<b class="${o ? "o" : ""} ${p.t}" style="--c:${c}" title="${tt}"></b>` : `<i class="${o ? "o" : ""}" style="--c:${c}" title="${tt}"></i>`; }).join("")}</span>`;
+    const shape = isRound(p.t) ? `<circle cx="60" cy="52" r="44" fill="${o ? c : "#000"}" stroke="${p.t === "death" ? "#e9ecef" : c}" stroke-width="14"/>` : `<polygon points="${HEXM}" fill="${o ? c : "#000"}" stroke="${c}" stroke-width="14"/>`;
+    return `<svg viewBox="-8 -8 136 120" class="${isRound(p.t) ? "ev" : ""}" aria-hidden="true"><title>${tt}</title>${shape}</svg>`; }).join("")}</span>`;
 }
 function vVehicles() {
   const grp = (k, lbl) => {
@@ -1056,16 +1097,18 @@ function vVehicles() {
     return `<div class="card" style="margin-bottom:20px"><div class="card-h"><h3>${lbl}</h3>${EDITOR ? `<button class="btn" data-act="addv" data-k="${k}">${t(k === "ship" ? "Add ship" : "Add booster")}</button>` : ""}</div>
     <div class="scroll"><table class="vt"><thead><tr><th>${t("Vehicle")}</th><th>${t("Status")}</th><th>${t("Current site")}</th><th>${t("Lifeline")}</th><th>${t("Next")}</th></tr></thead><tbody>
     ${vs.map(v => `<tr data-go="${esc(v.id)}" tabindex="0"><td class="flt"><a href="#v/${esc(v.id)}">${esc(v.id)}</a>${v.mine ? ' <span class="man">•</span>' : ""}</td><td>${esc(statusTxt(v))}</td><td>${esc(siteN(v.site) || "—")}</td><td>${miniLife(v)}</td>
-      <td class="${v.next ? SRC[v.next.src] : ""}">${v.next ? `${esc(v.next.t === "launch" ? (v.next.flight ? tn(v.next.flight) : pn("launch")) : pn(v.next.t))} · ${fmt(v.next.start)}` : ""}</td></tr>`).join("")}
+      ${(() => { const st = v.phases.find(p => p.t === "stacking"), se = st && st.obs != null && !st.d.end && st.end != null;
+        if (se) return `<td class="${SRC[st.endSrc]}">${esc(tm("Stacking End"))} · ${fmt(st.end)}</td>`;
+        return `<td class="${v.next ? SRC[v.next.src] : ""}">${v.next ? `${esc(v.next.t === "launch" ? (v.next.flight ? tn(v.next.flight) : tm("Launch")) : mname(v.next.t))} · ${fmt(v.next.start)}` : ""}</td>`; })()}</tr>`).join("")}
     </tbody></table></div></div>`;
   };
-  $("#v-vehicles").innerHTML = `<div class="card-h" style="margin-bottom:16px"><div><h2>${t("Vehicle lifelines")}</h2><p>${t("Every booster and ship with its lifeline. Click a vehicle to open its page.")}</p></div></div>
+  $("#v-vehicles").innerHTML = `<div class="card-h" style="margin-bottom:16px"><div><h2>${t("Observed and planned milestones")}</h2><p>${t("Every booster and ship with its lifeline. Click a vehicle to open its page.")}</p></div></div>
   <div class="legend" style="margin-bottom:14px">${["stacking", "cryo", "transfer", "static", "launch", "catch", "death"].map(k => `<span><i style="background:${PHC[k]};${k === "death" ? "outline:1px solid #8d96a1" : ""}"></i>${pname(k)}</span>`).join("")}</div>
   ${grp("booster", t("Boosters"))}${grp("ship", t("Ships"))}`;
 }
 // editable index: user = after the last observed phase; editor = after stacking
 // editable index: user = after the last observed case; editor = after stacking
-const firstEditable = v => (EDITOR ? v.phases.findIndex(p => p.t === "stacking") + 1 : v.lastObs + 1);
+const firstEditable = v => v.phases.findIndex(p => p.t === "stacking") + 1; // observations can be entered by everyone
 const ADDT = ["cryo", "transfer", "static", "launch", "catch", "death"];
 function nextRule(types, lo) { // nothing can be planned after the next flight
   const nxt = types.findIndex((x, i) => i > lo && x === "launch");
@@ -1085,27 +1128,42 @@ function movable(v, i, at) { // move case i to slot `at` (slot = insertion index
   const types = v.phases.map(p => p.t), [x] = types.splice(i, 1); types.splice(to, 0, x);
   return !Engine.check(types.map(t => ({ t }))) && nextRule(types, v.lastObs);
 }
-function hexDate(p) { if (p.start == null) return `<span class="dim">—</span>`; return `<span class="${SRC[p.src] || ""}">${fmt(p.start)}</span>`; }
+// start and end of a case: [start, start source, end, end source]; round cases (events) have one date
+function caseSpan(v, p) {
+  if (isRound(p.t)) return [null, null, p.start, p.src];
+  if (p.t === "stacking") return [p.start, p.start != null ? "obs" : null, p.end ?? null, p.end != null ? p.endSrc : null];
+  if (p.t === "transfer") return [p.start, p.src, p.end ?? null, p.arr != null ? "obs" : p.end != null ? (p.src === "obs" ? (p.manual != null ? "manual" : "est") : p.src) : null];
+  const ph = p.ph; let ss = null;
+  if (ph) ss = ph.A.k === "end" ? v.phases[ph.A.i].endSrc : v.phases[ph.A.i].src;
+  return [ph ? ph.start : null, ss, p.start, p.src];
+}
+const dSpan = (d, src) => (d == null ? `<span class="dim">—</span>` : `<span class="${SRC[src] || ""}">${fmt(d)}</span>`);
+function hexDate(v, p) {
+  const [a, as, e, es] = caseSpan(v, p);
+  if (isRound(p.t)) return `<span class="hd">${dSpan(e, es)}</span>`;
+  return `<span class="hd">${dSpan(a, as)}</span><span class="hd">→ ${dSpan(e, es)}</span>`;
+}
 const hexPts = (r, cx = 60, cy = 52) => [0, 60, 120, 180, 240, 300].map(a => `${(cx + r * Math.cos(a * Math.PI / 180)).toFixed(1)},${(cy + r * Math.sin(a * Math.PI / 180)).toFixed(1)}`).join(" ");
 const HEXO = hexPts(58.5), HEXM = hexPts(55.5), HEXI = hexPts(52.5);
 const isEvent = t => t === "catch" || t === "death";
+const isRound = t => isEvent(t) || t === "spotted";
 // hexagon for a phase, circle for an event (catch, death): white frame, colour in between, dashed if future
 function shapeSVG(ty, obs) {
   const c = PHC[ty], dash = obs ? "" : 'stroke-dasharray="7 4"';
-  if (isEvent(ty)) return `<svg viewBox="0 0 120 104" aria-hidden="true"><circle cx="60" cy="52" r="47" fill="#000" stroke="#e9ecef" stroke-width="1"/><circle cx="60" cy="52" r="44" fill="none" stroke="${c}" stroke-width="3.2" ${dash}/><circle cx="60" cy="52" r="41" fill="none" stroke="#e9ecef" stroke-width="1"/></svg>`;
+  if (isRound(ty)) return `<svg viewBox="0 0 120 104" aria-hidden="true"><circle cx="60" cy="52" r="47" fill="#000" stroke="#e9ecef" stroke-width="1"/><circle cx="60" cy="52" r="44" fill="none" stroke="${c}" stroke-width="3.2" ${dash}/><circle cx="60" cy="52" r="41" fill="none" stroke="#e9ecef" stroke-width="1"/></svg>`;
   return `<svg viewBox="0 0 120 104" aria-hidden="true"><polygon points="${HEXO}" fill="#000" stroke="#e9ecef" stroke-width="1"/><polygon points="${HEXM}" fill="none" stroke="${c}" stroke-width="3.2" ${dash}/><polygon points="${HEXI}" fill="none" stroke="#e9ecef" stroke-width="1"/></svg>`;
 }
 const pname = ty => (ty === "death" ? t("Death") : pn(ty));
 function lifeline(v) {
   const fe = firstEditable(v), types = ADDT.filter(ty => v.phases.some((p, i) => addable(v, i + 1).includes(ty)));
   return `<div class="life" id="life" data-v="${esc(v.id)}">${v.phases.map((p, i) => {
-    const fut = i >= fe, obs = p.obs != null || p.any;
+    const fut = i >= fe, obs = caseSpan(v, p)[3] === "obs";
     const site = p.t === "transfer" ? `${siteN(p.site)} → ${siteN(p.to)}` : siteN(p.site);
     const nm = p.t === "launch" ? `${pn("launch")}<b class="hl">${esc(p.label)}</b>` : pname(p.t);
-    const sub = p.t === "launch" ? `<div class="hsub">${p.flight ? esc(tn(p.flight)) + " · " : ""}${p.partner ? `<a href="#v/${esc(p.partner.replace(/-\d+$/, ""))}">${esc(p.partner)}</a>` : `<span class="dim">${t("— free —")}</span>`}</div>` : p.t === "transfer" ? `<div class="hsub">${esc(site)}</div>` : "";
-    return `${i ? `<span class="slot" data-at="${i}"></span>` : ""}<div class="hxw ${isEvent(p.t) ? "ev" : ""}" data-i="${i}">
+    const sub = p.t === "launch" ? `<div class="hsub">${p.flight ? esc(tn(p.flight)) + " · " : ""}${p.partner ? `<a href="#v/${esc(p.partner.replace(/-\d+$/, ""))}">${esc(p.partner)}</a>` : `<span class="dim">${t("— free —")}</span>`}</div>` : p.t === "transfer" ? `<div class="hsub">${esc(site)}</div>` : isEvent(p.t) ? `<div class="hsub">${esc(flightOf(v, i))}</div>` : "";
+    return `${i ? `<span class="slot" data-at="${i}"></span>` : ""}<div class="hxw ${isRound(p.t) ? "ev" : ""} ${OPENCASE?.id === v.id && OPENCASE.i === i ? "sel" : ""}" data-i="${i}">
       <div class="hx ${fut ? "f" : ""}" data-hx="${i}" ${fut ? 'data-mv="1"' : ""} tabindex="0" aria-label="${esc(pname(p.t))}">${shapeSVG(p.t, obs)}
-      <div class="hc"><span class="hn">${nm}</span>${isEvent(p.t) ? "" : `<span class="hs">${p.t === "transfer" ? t("Gulf of Mexico") : esc(site)}</span>`}<span class="hd">${hexDate(p)}</span></div>${fut && canDelete(v, i) ? `<button class="hdel" data-act="delph" data-i="${i}" aria-label="${esc(t("Remove"))}" title="${esc(t("Remove"))}">×</button>` : ""}</div>
+      <div class="hc"><span class="hn">${nm}</span>${isEvent(p.t) ? "" : `<span class="hs">${p.t === "transfer" ? t("Gulf of Mexico") : esc(site)}</span>`}${hexDate(v, p)}</div>${fut && canDelete(v, i) ? `<button class="hdel" data-act="delph" data-i="${i}" aria-label="${esc(t("Remove"))}" title="${esc(t("Remove"))}">×</button>` : ""}</div>
       ${sub}</div>`;
   }).join("")}<span class="slot" data-at="${v.phases.length}"></span>${types.length ? `<button class="hadd" data-act="palette" title="${esc(t("Add a phase"))}" aria-label="${esc(t("Add a phase"))}" aria-expanded="false">+</button>` : ""}</div>
   <div class="pal" id="pal" hidden><span class="note">${t("pal.help")}</span><div class="pals">${types.map(ty => `<div class="pi" data-pal="${ty}" tabindex="0" role="button" aria-label="${esc(pname(ty))}">${shapeSVG(ty, false)}<span>${esc(pname(ty))}</span></div>`).join("")}</div></div>`;
@@ -1132,70 +1190,113 @@ function endLdrag(drop) {
   if (d.src) d.src.classList.remove("armed");
   const v = curV(); if (!drop || !v) return;
   const at = +drop.dataset.at;
-  if (d.kind === "add") edit([v.id], g => { g(v.id).phases.splice(at, 0, d.payload === "launch" ? { t: "launch", d: {}, partner: null } : { t: d.payload, d: {} }); });
+  if (d.kind === "add") {
+    const prev = v.phases[at - 1], obsLaunch = prev?.t === "launch" && prev.obs != null ? prev.d.date : null;
+    const c = d.payload === "launch" ? { t: "launch", d: {}, partner: null } : { t: d.payload, d: (d.payload === "catch" || d.payload === "death") && obsLaunch ? { date: obsLaunch } : {} };
+    if (edit([v.id], g => { g(v.id).phases.splice(at, 0, c); })) { OPENCASE = { id: v.id, i: at }; render(); $("#cased")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  }
   else { const i = d.payload, to = at > i ? at - 1 : at; edit([v.id], g => { const ph = g(v.id).phases; const [p] = ph.splice(i, 1); ph.splice(to, 0, p); }); }
 }
 // collapsible sections, one per launch (B19-1, B19-2, ...)
-function sections(v) {
+function sections(v) { // one section per flight: B24-1 = everything up to its launch, plus its catch or death
   const secs = []; let curS = { phases: [] };
   v.phases.forEach(p => {
-    if (p.t === "catch" && secs.length && !curS.phases.length) { secs[secs.length - 1].phases.push(p); return; }
+    if ((p.t === "catch" || p.t === "death") && secs.length && !curS.phases.length) { secs[secs.length - 1].phases.push(p); return; }
     curS.phases.push(p);
     if (p.t === "launch") { curS.launch = p; secs.push(curS); curS = { phases: [] }; }
   });
   if (curS.phases.length) secs.push(curS);
   return secs;
 }
-function stepCell(v, p, s, editable) {
-  const val = p.d?.[s] || "";
-  if (EDITOR) return `<label class="st"><span>${esc(sn(p.t, s))}</span><input type="date" value="${esc(val)}" class="${val ? "" : "empty"}" data-sd="${p.i}|${s}" aria-label="${esc(sn(p.t, s))}"></label>`;
-  return `<span class="st"><span>${esc(sn(p.t, s))}</span><b class="${val ? "obs" : "dim"}">${val ? fmt(toDay(val)) : "—"}</b></span>`;
+const flightOf = (v, i) => { const s = sections(v).findIndex(sec => sec.phases.some(p => p.i === i)); return `${v.id}-${s + 1}`; };
+// sub-steps of a case, in order; the last one is the end of the case. Some are stored on the previous case
+// (aft flaps on the stacking case, last cryo on the cryo case, last static fire on the static fire case).
+function subSteps(v, p) {
+  const cs = v.phases, back = ty => { for (let k = p.i - 1; k >= 0; k--) { const q = cs[k]; if (q.t === ty) return q; if (q.t === "launch" || q.t === "catch" || q.t === "stacking" && ty !== "stacking") return null; } return null; };
+  const S = (q, st, lab) => (q ? [{ q, s: st, lab }] : []);
+  switch (p.t) {
+    case "stacking": return [...S(p, "start", tm("Stacking Start")), ...S(p, "end", tm("Stacking End"))];
+    case "cryo": { const st = back("stacking"); return [...(v.kind === "ship" ? S(st, "aftflap", tm("Aft flap installed")) : []), ...S(p, "rollout", sn("cryo", "rollout")), ...S(p, "first", tm("First Cryo"))]; }
+    case "static": return [...S(back("cryo"), "last", tm("Last Cryo")), ...S(p, "first", tm("First static"))];
+    case "launch": return [...S(back("static"), "last", tm("Last static")), ...S(p, "date", tm("Launch"))];
+    case "transfer": return ["port", "depart", "arrive"].map(st => ({ q: p, s: st, lab: sn("transfer", st) }));
+    default: return [{ q: p, s: "date", lab: t("Date") }];
+  }
+}
+function stepCell(v, x) {
+  const val = x.q.d?.[x.s] || "";
+  return `<span class="st"><span>${esc(x.lab)}</span><b class="${val ? "obs" : "dim"}">${val ? fmt(toDay(val)) : "—"}</b></span>`;
 }
 function estCell(p) {
   if (p.ph && p.ph.src === "obs" && p.ph.dur != null) return `<span class="obs">${p.ph.dur} ${DU()}</span> <span class="note">· ${t("observed")}${p.ph.transfers?.length ? " · " + t("transfer excluded") : ""}</span>`;
   if (p.t === "transfer" && p.obs != null && p.arr != null) return `<span class="obs">${p.arr - p.obs} ${DU()}</span> <span class="note">· ${t("observed")}</span>`;
   const e = p.est; if (!e || p.obs != null) return "";
+  if ((p.plan || p.manual != null) && p.ph) return `<span class="man">${p.ph.dur} ${DU()}</span> <span class="note">· ${t(p.plan ? "planned date" : "manual")}</span>`;
   return `<span class="est">${Math.round(e.est)} ${DU()}</span> <span class="note">· ${esc(srcLabel(e))}${p.ph?.transfers?.length ? " · " + t("transfer excluded") : ""}</span>`;
 }
-function manCell(v, p, fe) {
-  if (p.i < fe || p.obs != null) return "";
-  if (p.t === "transfer") return `<input type="number" min="0" step="1" class="mi" value="${p.manual ?? ""}" placeholder="${p.est ? Math.round(p.est.est) : ""}" data-trman="${p.i}" aria-label="${esc(t("Manual (d)"))}">`;
-  if (!p.ph) return "";
-  return `<input type="number" min="0" step="1" class="mi" value="${p.manual ?? ""}" placeholder="${p.est ? Math.round(p.est.est) : ""}" data-man="${p.i}" aria-label="${esc(t("Manual (d)"))}">`;
-}
 function partnerSel(v, p) {
-  const fe = firstEditable(v); if (p.obs != null || p.i < fe) return p.partner ? `<a href="#v/${esc(p.partner.replace(/-\d+$/, ""))}">${esc(p.partner)}</a>` : "";
+  const fe = firstEditable(v); if (p.obs != null || p.i < fe) return p.partner ? `<a href="#v/${esc(p.partner.replace(/-\d+$/, ""))}">${esc(p.partner)}</a>` : `<span class="dim">${t("— free —")}</span>`;
   const opp = R.vehicles.filter(x => x.kind !== v.kind && !x.dead).flatMap(x => x.phases.filter(q => q.t === "launch" && q.obs == null).map(q => ({ x, q })));
   opp.sort((a, b) => (a.q.site === p.site ? 0 : 1) - (b.q.site === p.site ? 0 : 1) || (a.q.ready ?? 1e9) - (b.q.ready ?? 1e9) || a.q.label.localeCompare(b.q.label));
   return `<select data-partner="${esc(p.label)}" aria-label="${esc(t("Partner"))}"><option value="">${t("— free —")}</option>${opp.map(({ x, q }) =>
     `<option value="${esc(q.label)}" ${q.label === p.partner ? "selected" : ""}>${esc(q.label)} · ${q.ready != null ? t("Ready") + " " + fmt(q.ready) : "—"} · ${esc(siteN(q.site))}${q.partner && q.partner !== p.label ? " · " + t("paired with {p}", { p: q.partner }) : ""}</option>`).join("")}</select>`;
 }
+// ---- case details, opened by a click on a case: observed dates (what happened) and plan (what will happen)
+let OPENCASE = null, dragEndT = 0;
+function caseEditor(v) {
+  if (!OPENCASE || OPENCASE.id !== v.id) return "";
+  const p = v.phases[OPENCASE.i]; if (!p) { OPENCASE = null; return ""; }
+  const fe = firstEditable(v), steps = subSteps(v, p);
+  const nm = p.t === "transfer" ? `${pn("transfer")} ${siteN(p.site)} → ${siteN(p.to)}` : p.t === "death" ? t("Death (crash or disposal)") : pname(p.t);
+  const stackPlan = p.t === "stacking" && p.obs != null && !p.d.end;
+  const canPlan = stackPlan || (p.i >= fe && p.obs == null && !["spotted", "stacking", "catch"].includes(p.t));
+  const obs = `<div class="ce-b"><h4><span class="tag o">${t("Observed")}</span>${t("What already happened")}</h4><div class="ce-row">
+    ${steps.map((x, k) => { const val = x.q.d?.[x.s] || "";
+      return `<label class="st ${k === steps.length - 1 ? "endstep" : ""}"><span>${esc(x.lab)}</span><input type="date" value="${esc(val)}" class="${val ? "" : "empty"}" data-sd="${x.q.i}|${x.s}" aria-label="${esc(x.lab)}"></label>`; }).join("")}</div>
+    <p class="note">${t(EDITOR ? "ce.obsE" : "ce.obsU2")}</p></div>`;
+  let plan = "";
+  if (canPlan) {
+    const fc = p.t === "stacking" ? p.end : p.t === "launch" ? p.ready : p.start;
+    const cur = p.t === "stacking" ? (p.manualDur != null ? toISO(p.start + p.manualDur) : "") : p.plan || "";
+    const isMan = p.t === "stacking" ? p.manualDur != null : !!p.plan || p.manual != null;
+    const lab = p.t === "stacking" ? t("Planned end of stacking") : p.t === "transfer" ? t("Planned start") : t("Planned end");
+    plan = `<div class="ce-b"><h4><span class="tag p">${t("Planned")}</span>${t("What will happen")}</h4><div class="ce-row">
+      <label class="st"><span>${esc(lab)}</span><input type="date" class="${isMan ? "man" : "empty"}" value="${esc(cur)}" ${p.t === "stacking" ? 'data-planstack="1"' : `data-plan="${p.i}"`} aria-label="${esc(lab)}"></label>
+      ${p.t === "transfer" ? `<label class="st"><span>${t("Transfer duration (d)")}</span><input type="number" min="0" step="1" class="mi" value="${p.manual ?? ""}" placeholder="${p.est ? Math.round(p.est.est) : ""}" data-trman="${p.i}"></label>` : ""}
+      ${p.t === "launch" ? `<label class="st"><span>${t("Partner")}</span>${partnerSel(v, p)}</label>` : ""}
+      <span class="st"><span>${t(isMan ? "Planned" : "Forecast")}</span><b class="${isMan ? "man" : "est"}">${fmt(fc) || "—"}</b></span>
+      ${isMan ? `<button class="btn ghost" data-act="unplan" data-i="${p.i}">${t("Back to the estimate")}</button>` : ""}</div>
+      <p class="note">${t(p.t === "launch" ? "ce.planL" : p.t === "transfer" ? "ce.planT" : "ce.plan")}</p></div>`;
+  } else if (p.t === "launch") plan = `<div class="ce-b"><h4>${t("Partner")}</h4>${partnerSel(v, p)}</div>`;
+  return `<div class="cased card" id="cased"><div class="card-h"><h3><i style="background:${PHC[p.t]};${p.t === "death" ? "outline:1px solid #8d96a1" : ""}"></i>${esc(nm)} <span class="note">· ${esc(p.label || flightOf(v, p.i))}${p.t === "transfer" ? "" : " · " + esc(siteN(p.site))}</span></h3><button class="tbtn" data-act="closecase">${t("Close")}</button></div>${obs}${plan}</div>`;
+}
+function openCase(i) { const v = curV(); if (!v) return; OPENCASE = OPENCASE && OPENCASE.id === v.id && OPENCASE.i === i ? null : { id: v.id, i }; render(); if (OPENCASE) $("#cased")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
 function vVehicle() {
   const id = decodeURIComponent(location.hash.slice(3)), v = R.byId[id];
   if (!v) { $("#v-vehicle").innerHTML = `<p><a href="#vehicles">${t("← All vehicles")}</a></p><p>${t("Unknown vehicle.")}</p>`; return; }
   const fe = firstEditable(v), secs = sections(v), lastSec = secs.length - 1;
-  const st = v.phases.find(p => p.t === "stacking");
   const rowsOf = sec => sec.phases.map(p => {
-    const steps = Engine.PT[p.t].steps.filter(s => !(s === "aftflap" && v.kind === "booster"));
-    const nm = p.t === "transfer" ? `${pn("transfer")} → ${siteN(p.to)}` : p.t === "death" ? t("Death (crash or disposal)") : pn(p.t);
-    let extra = "";
-    if (p.t === "stacking" && p.start != null) extra = `<div class="note">${t("Stacking duration")} : ${st.d.end ? `<span class="obs">${toDay(st.d.end) - p.start} ${DU()}</span>` : estCell({ est: p.durEst })} ${st.d.end ? "" : `<input type="number" min="1" step="1" class="mi" value="${st.manualDur ?? ""}" placeholder="${p.durEst ? Math.round(p.durEst.est) : ""}" data-sdur="1" aria-label="${esc(t("Stacking duration"))}"> ${DU()}`}</div>`;
-    return `<tr><td class="ph"><i style="background:${PHC[p.t]};${p.t === "death" ? "outline:1px solid #8d96a1" : ""}"></i>${esc(nm)}${p.label ? ` <b>${esc(p.label)}</b>` : ""}</td><td>${esc(p.t === "transfer" ? siteN(p.site) + " → " + siteN(p.to) : siteN(p.site))}</td>
-      <td class="steps">${steps.map(s => stepCell(v, p, s)).join("")}${extra}</td>
-      <td class="${SRC[p.src] || ""}">${p.t === "launch" && p.ready != null && p.ready !== p.start ? `${fmt(p.start)}<div class="note">${t("Ready")} ${fmt(p.ready)}</div>` : fmt(p.start)}</td>
-      <td>${p.i > 0 && !["spotted", "stacking"].includes(p.t) ? estCell(p) + (p.ph?.key === "se>cryo" ? `<div class="note">${t("from stacking end")}</div>` : "") : ""}</td><td>${manCell(v, p, fe)}</td><td>${p.t === "launch" ? partnerSel(v, p) : ""}</td></tr>`;
+    const steps = subSteps(v, p);
+    const nm = p.t === "transfer" ? `${pn("transfer")} → ${siteN(p.to)}` : p.t === "death" ? t("Death (crash or disposal)") : pname(p.t);
+    const extra = p.t === "stacking" && p.start != null ? `<div class="note">${t("Stacking duration")} : ${p.d.end ? `<span class="obs">${toDay(p.d.end) - p.start} ${DU()}</span>` : estCell({ est: p.durEst })}</div>` : "";
+    return `<tr data-open="${p.i}" class="${OPENCASE?.id === v.id && OPENCASE.i === p.i ? "sel" : ""}"><td class="ph"><i style="background:${PHC[p.t]};${p.t === "death" ? "outline:1px solid #8d96a1" : ""}"></i>${esc(nm)}${p.label ? ` <b>${esc(p.label)}</b>` : ""}</td><td>${esc(p.t === "transfer" ? siteN(p.site) + " → " + siteN(p.to) : siteN(p.site))}</td>
+      <td class="steps">${steps.map(x => stepCell(v, x)).join("")}${extra}</td>
+      ${(() => { const [a, as, e, es] = caseSpan(v, p); return `<td>${isRound(p.t) ? "" : dSpan(a, as)}</td><td>${dSpan(e, es)}${p.t === "launch" && p.ready != null && p.ready !== p.start ? `<div class="note">${t("Ready")} ${fmt(p.ready)}</div>` : ""}</td>`; })()}
+      <td>${p.i > 0 && !["spotted", "stacking"].includes(p.t) ? estCell(p) + (p.ph?.key === "se>cryo" ? `<div class="note">${t("from stacking end")}</div>` : "") : ""}</td><td>${p.t === "launch" ? (p.partner ? esc(p.partner) : `<span class="dim">${t("— free —")}</span>`) : ""}</td></tr>`;
   }).join("");
   $("#v-vehicle").innerHTML = `<p style="margin:0 0 10px"><a href="#vehicles" class="note">${t("← All vehicles")}</a></p>
   <div class="card-h" style="margin-bottom:6px"><div><h2>${esc(v.id)} <span class="note" style="font-size:16px;letter-spacing:.1em">${t(v.kind === "ship" ? "Ship" : "Booster")}</span></h2>
     <p>${t("Status")} : <b>${esc(statusTxt(v))}</b> · ${t("Current site")} : <b>${esc(siteN(v.site) || "—")}</b> · ${t("Built at")} : ${EDITOR ? `<select data-birth="1" aria-label="${esc(t("Built at"))}">${["Starbase", "Florida"].map(s => `<option value="${s}" ${v.birthSite === s ? "selected" : ""}>${siteN(s)}</option>`).join("")}</select>` : `<b>${esc(siteN(v.birthSite || "Starbase"))}</b>`}</p></div>
     ${EDITOR ? `<button class="tbtn" data-act="delv" data-id="${esc(v.id)}">${t("Delete this vehicle")}</button>` : ""}</div>
-  <div class="card" style="margin:14px 0 20px"><div class="card-h"><h3>${t("Lifeline")}</h3><p class="note" style="margin:0">${t(EDITOR ? "life.helpE" : "life.help")}</p></div>${lifeline(v)}</div>
+  <div class="card" style="margin:14px 0 0"><div class="card-h"><h3>${t("Lifeline")}</h3><p class="note" style="margin:0">${t(EDITOR ? "life.helpE" : "life.help")}</p></div>${lifeline(v)}</div>
+  ${caseEditor(v)}
+  <div style="height:20px"></div>
   ${secs.map((sec, k) => {
     const lp = sec.launch, open = k >= lastSec - 1 || sec.phases.some(p => p.i >= fe);
-    const title = lp ? `${esc(lp.label)}${lp.flight ? " · " + esc(tn(lp.flight)) : ""}${lp.partner ? " · " + t("with {p}", { p: esc(lp.partner) }) : ""} · <span class="${SRC[lp.src] || ""}">${fmt(lp.start)}</span>` : `${esc(v.id)}-${v.nLaunch + 1} · <span class="note">${t("No launch planned yet")}</span>`;
-    return `<details class="card sec" ${open ? "open" : ""}><summary><h3>${title}</h3></summary><div class="scroll"><table class="edit vd"><thead><tr><th>${t("Phase")}</th><th>${t("Site")}</th><th></th><th>${t("Start")}</th><th>${t("Estimate")}</th><th>${t("Manual (d)")}</th><th>${t("Partner")}</th></tr></thead><tbody>${rowsOf(sec)}</tbody></table></div></details>`;
+    const title = lp ? `${esc(lp.label)}${lp.flight ? " · " + esc(tn(lp.flight)) : ""}${lp.partner ? " · " + t("with {p}", { p: esc(lp.partner) }) : ""} · <span class="${SRC[lp.src] || ""}">${fmt(lp.start)}</span>` : `${esc(v.id)}-${k + 1} · <span class="note">${t("No launch planned yet")}</span>`;
+    return `<details class="card sec" ${open ? "open" : ""}><summary><h3>${title}</h3></summary><div class="scroll"><table class="edit vd"><thead><tr><th>${t("Phase")}</th><th>${t("Site")}</th><th></th><th>${t("Start")}</th><th>${t("End")}</th><th>${t("Estimate")}</th><th>${t("Partner")}</th></tr></thead><tbody>${rowsOf(sec)}</tbody></table></div></details>`;
   }).join("")}`;
-  const lf = $("#life"), el = lf && lf.querySelector(`.hxw[data-i="${Math.max(0, v.lastObs - 1)}"]`); if (el && lf.scrollWidth > lf.clientWidth) lf.scrollLeft = el.offsetLeft - lf.offsetLeft;
+  const lf = $("#life"), el = lf && lf.querySelector(`.hxw[data-i="${OPENCASE?.id === v.id ? OPENCASE.i : Math.max(0, v.lastObs - 1)}"]`); if (el && lf.scrollWidth > lf.clientWidth) lf.scrollLeft = el.offsetLeft - lf.offsetLeft - (OPENCASE ? lf.clientWidth / 3 : 0);
 }
 
 // ---------- learning curves: one per phase; S / F inside the marks = Starbase / Florida
@@ -1283,7 +1384,7 @@ function vAnalysis(kind, reuse) {
   ${card("dur-" + K, t(reuse ? "Turnaround per flight" : "Phase durations per unit"), t(reuse ? "From catch to relaunch, by phase. Grey: transfer." : "How long each macro phase took, or is expected to take. Grey: transfer."), fig("fDur" + K, 300, drawBars(kind, reuse)), keyLegend(keys), t("Data table"), manBtn)}
   ${rows.length > 1 ? card("cad-" + K, t("Cadence between consecutive units"), t(reuse ? "Days since the previous reuse reached the same milestone, by catch date." : "Days since the previous unit reached the same milestone. Converging lines mean a balanced line; launch in bold."), fig("fCad" + K, 340, (W, H, id) => lineChart(W, H, cad.units, cad.out, id)), cadLegend(reuse)) : ""}
   <div><h3 style="margin:12px 0">${t("Learning curves")}</h3><p class="note" style="margin:0 0 12px">${t(reuse ? "lc.reuse" : "lc.prod")}</p>
-  <div class="grid g2">${lkeys.map(k => card(`lc-${K}-${k}`, kn(k), "", fig(`fLc${K}${k.replace(/\W/g, "")}`, 250, drawLearn(kind, reuse, k)), learnLegend(k === "transfer" ? PHC.transfer : KEYC(k)), t("Data table"), (k === "transfer" ? "" : sitesSel(kind, k)) + (k === "transfer" ? "" : manBtn))).join("")}</div></div>
+  <div class="grid g2">${lkeys.map(k => card(`lc-${K}-${k}`, kn(k), kd(k), fig(`fLc${K}${k.replace(/\W/g, "")}`, 250, drawLearn(kind, reuse, k)), learnLegend(k === "transfer" ? PHC.transfer : KEYC(k)), t("Data table"), (k === "transfer" ? "" : sitesSel(kind, k)) + (k === "transfer" ? "" : manBtn))).join("")}</div></div>
   </div>`}`;
 }
 // ---------- settings
@@ -1339,12 +1440,14 @@ document.addEventListener("change", e => {
   if (el.type === "date") el.classList.toggle("empty", !el.value);
   const v = curV();
   if (ds.sd && v) { const [i, s] = ds.sd.split("|"); edit([v.id], g => { const p = g(v.id).phases[+i]; p.d ||= {}; if (el.value) p.d[s] = el.value; else delete p.d[s]; }); }
+  else if (ds.plan && v) { edit([v.id], g => { const p = g(v.id).phases[+ds.plan]; if (el.value) { p.plan = el.value; delete p.manual; } else delete p.plan; }); }
+  else if (ds.planstack && v) { const st = v.phases.find(p => p.t === "stacking"); edit([v.id], g => { const p = g(v.id).phases.find(q => q.t === "stacking"); if (el.value) p.manualDur = Math.max(1, toDay(el.value) - st.start); else delete p.manualDur; }); }
   else if (ds.man && v) { const val = el.value === "" ? null : Math.max(0, Math.round(+el.value)); edit([v.id], g => { const p = g(v.id).phases[+ds.man]; if (val == null) delete p.manual; else p.manual = val; }); }
   else if (ds.sdur && v) { const val = el.value === "" ? null : Math.max(1, Math.round(+el.value)); edit([v.id], g => { const p = g(v.id).phases.find(q => q.t === "stacking"); if (val == null) delete p.manualDur; else p.manualDur = val; }); }
   else if (ds.partner != null) setPartner(ds.partner, el.value || null);
   else if (ds.birth && v) edit([v.id], g => { g(v.id).birthSite = el.value; });
   else if (ds.trd) setTr(ds.trd, "def", el.value === "" ? null : Math.max(0, Math.round(+el.value)));
-  else if (ds.md) { const [kind, ru, i, key] = pkey(ds.md), ph = anaRows(kind, ru)[i]?.ph[key]; if (ph) setManual(kind, ru, i, key, el.value ? toDay(el.value) - ph.start - trTime(ph) : null); }
+  else if (ds.md) { const [kind, ru, i, key] = pkey(ds.md); setPlan(kind, ru, i, key, el.value || null); }
   else if (ds.sites) { const [kind, key] = ds.sites.split("|"); setTr(`${kind}|${key}`, "sites", el.value === "separate" ? "separate" : null); }
   else if (ds.trman != null && v) { const val = el.value === "" ? null : Math.max(0, Math.round(+el.value)); edit([v.id], g => { const p = g(v.id).phases[+ds.trman]; if (val == null) delete p.manual; else p.manual = val; }); }
   else if (ds.mm) { MANMODE = el.checked ? "dates" : "days"; store.set("spt-manmode", MANMODE); openTable(modalId); }
@@ -1358,6 +1461,9 @@ function showMenu(x, y, html) { const m = $("#menu"); m.innerHTML = html; m.styl
 document.addEventListener("click", async e => {
   const mk = e.target.closest("[data-mk]");
   if (mk) { const [kind, ru, i, key] = pkey(mk.dataset.mk), est = anaRows(kind, ru)[i]?.ph[key]?.est?.est; if (est != null) setManual(kind, ru, i, key, est); return; }
+  const hxc = e.target.closest("#life .hx[data-hx]");
+  if (hxc && !e.target.closest("button,a") && Date.now() - dragEndT > 300) { openCase(+hxc.dataset.hx); return; }
+  const tro = e.target.closest("tr[data-open]"); if (tro && !e.target.closest("a,select,input,button")) { openCase(+tro.dataset.open); return; }
   const tr = e.target.closest("tr[data-go]"); if (tr && !e.target.closest("a")) { location.hash = "#v/" + tr.dataset.go; return; }
   const b = e.target.closest("[data-act]"); if (!b) { $("#menu").style.display = "none"; return; }
   const a = b.dataset.act, v = curV();
@@ -1371,6 +1477,9 @@ document.addEventListener("click", async e => {
   else if (a === "mclear") { const [kind, ru] = b.dataset.k.split("|"); setManual(kind, ru === "1", +b.dataset.i, b.dataset.p, null); }
   else if (a === "unman") { const [kind, ru, i, key] = pkey($("#menu").dataset.drag); setManual(kind, ru, i, key, null); }
   else if (a === "close") { $("#modal").classList.remove("on"); modalId = null; }
+  else if (a === "closecase") { OPENCASE = null; render(); }
+  else if (a === "unplan" && v) { const i = +b.dataset.i; edit([v.id], g => { const p = g(v.id).phases[i]; delete p.plan; delete p.manual; delete p.manualDur; }); }
+  else if (a === "cross") { const el = document.getElementById(b.dataset.id); if (CROSS.has(b.dataset.id)) { CROSS.delete(b.dataset.id); el.querySelector("svg.ov").innerHTML = ""; } else CROSS.add(b.dataset.id); el.classList.toggle("cross", CROSS.has(b.dataset.id)); }
   else if (a === "palette") { const p = $("#pal"); p.hidden = !p.hidden; b.setAttribute("aria-expanded", String(!p.hidden)); b.classList.toggle("on", !p.hidden); if (p.hidden) endLdrag(null); }
   else if (a === "addph" && v) { const at = +b.dataset.at, ty = b.dataset.t; edit([v.id], g => { g(v.id).phases.splice(at, 0, ty === "launch" ? { t: ty, d: {}, partner: null } : { t: ty, d: {} }); }); }
   else if (a === "delph" && v) { const i = +b.dataset.i, p = v.phases[i];
@@ -1409,7 +1518,9 @@ document.addEventListener("pointerdown", e => {
 let brush = null, chFig = null;
 function crosshair(e) {
   const fg = e.target.closest?.(".fig"); if (chFig && chFig !== fg) { chFig.querySelector("svg.ov").innerHTML = ""; chFig = null; }
-  if (!fg || !SC[fg.id]) return; chFig = fg;
+  if (!fg || !SC[fg.id]) return;
+  if (!CROSS.has(fg.id) && !(brush && brush.fg === fg)) { if (chFig === fg) fg.querySelector("svg.ov").innerHTML = ""; return; }
+  chFig = fg;
   const sc = SC[fg.id], rc = fg.getBoundingClientRect(), px = e.clientX - rc.left, py = e.clientY - rc.top, ov = fg.querySelector("svg.ov");
   if (px < sc.l || px > sc.r || py < sc.t - 6 || py > sc.b + 6) { ov.innerHTML = brush ? ov.innerHTML : ""; return; }
   const box = (x, y, txt, anchor) => { const w = String(txt).length * 6.6 + 12, x0 = anchor === "end" ? x - w : Math.min(Math.max(x - w / 2, 0), rc.width - w);
@@ -1461,7 +1572,7 @@ document.addEventListener("pointerup", e => {
       zoomTo(b.fg, (Math.min(b.x0, b.x1) - sc.l) / (sc.r - sc.l), (Math.max(b.x0, b.x1) - sc.l) / (sc.r - sc.l), ya, yb); } return; }
   if (ldrag) {
     if (ldrag.w) ldrag.w.classList.remove("drag");
-    if (ldrag.on) { endLdrag(ldrag.hot); return; }
+    if (ldrag.on) { dragEndT = Date.now(); endLdrag(ldrag.hot); return; }
     if (ldrag.kind === "move") endLdrag(null); // a click on a case does nothing
     return; // a tap on a palette item keeps the allowed slots shown: tap one to drop
   }
@@ -1499,7 +1610,7 @@ document.addEventListener("mousemove", e => {
 // ---------- file I/O
 function loadText(txt, name) {
   let d; try { d = JSON.parse(txt); } catch (err) { toast(t("This file is not valid JSON.")); return; }
-  if (!d || d.type !== "starship-tracker-modifications" || d.schema !== 2) { toast(t("This is not a modifications file.")); return; }
+  if (!d || d.type !== "starship-tracker-modifications" || d.schema !== 3) { toast(t("This is not a modifications file.")); return; }
   MODS = normMods(d); save(); toast(t("Loaded {f}.", { f: name || "file" }));
 }
 function openJSON(btn) { if (isDirty() && btn && !btn.dataset.armed) { btn.dataset.armed = 1; btn.textContent = t("Replace my modifications?"); return; } $("#file").click(); }
