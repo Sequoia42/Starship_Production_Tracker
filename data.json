@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Starship Production Tracker",
-  "updated": "2026-12-23",
+  "updated": "2026-12-29",
   "source": "SpaceX Fandom wiki (community data)",
   "schema": 2
  },
@@ -262,7 +262,7 @@
     {
      "t": "launch",
      "d": {},
-     "partner": null
+     "partner": "S43-2"
     }
    ]
   },
@@ -374,33 +374,6 @@
      "t": "launch",
      "d": {},
      "partner": "S46-1"
-    }
-   ]
-  },
-  {
-   "id": "B27",
-   "kind": "booster",
-   "birthSite": "Starbase",
-   "phases": [
-    {
-     "t": "spotted",
-     "d": {}
-    },
-    {
-     "t": "stacking",
-     "d": {}
-    },
-    {
-     "t": "cryo",
-     "d": {}
-    },
-    {
-     "t": "static",
-     "d": {}
-    },
-    {
-     "t": "launch",
-     "d": {}
     }
    ]
   },
@@ -664,7 +637,7 @@
     {
      "t": "launch",
      "d": {},
-     "partner": null
+     "partner": "B23-2"
     }
    ]
   },
@@ -855,7 +828,9 @@
     },
     {
      "t": "stacking",
-     "d": {}
+     "d": {
+      "start": "2026-12-29"
+     }
     },
     {
      "t": "cryo",
